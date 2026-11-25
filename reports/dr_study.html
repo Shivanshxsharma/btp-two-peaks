@@ -1,0 +1,648 @@
+<title>Microgrid Demand Response Study</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: engineering field report. A sticky contents rail on wide screens, one reading column (~68ch),
+   figures allowed to run a little wider than the text. Colours borrowed from the charts (load blue, solar amber). */
+:root{
+  --paper:#f6f7f5; --panel:#ffffff; --ink:#17202a; --ink-2:#4a5560; --muted:#76808a; --rule:#dde1e0;
+  --accent:#2a78d6; --accent-ink:#1c5cab; --amber:#b77a00; --amber-bg:#fbf1d9; --red:#c43d3c; --red-bg:#fbe7e6;
+  --green:#127a50; --green-bg:#e2f4ec; --code-bg:#eef1f0;
+  --f-head:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#131820; --panel:#1b222c; --ink:#e7ebee; --ink-2:#b5bec7; --muted:#8a949e; --rule:#2c3540;
+  --accent:#5598e7; --accent-ink:#86b6ef; --amber:#e0a53a; --amber-bg:#2e2716; --red:#e66767; --red-bg:#341d1f;
+  --green:#3fc08a; --green-bg:#16302a; --code-bg:#222b36; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#131820; --panel:#1b222c; --ink:#e7ebee; --ink-2:#b5bec7; --muted:#8a949e; --rule:#2c3540;
+  --accent:#5598e7; --accent-ink:#86b6ef; --amber:#e0a53a; --amber-bg:#2e2716; --red:#e66767; --red-bg:#341d1f;
+  --green:#3fc08a; --green-bg:#16302a; --code-bg:#222b36; color-scheme:dark}
+
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.62;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;padding-block:40px 80px}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:13.5px;line-height:1.45}
+nav.toc p{font-family:var(--f-head);text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--muted);margin:0 0 10px}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:7px;counter-reset:t}
+nav.toc li{counter-increment:t;display:grid;grid-template-columns:22px 1fr}
+nav.toc li::before{content:counter(t);color:var(--muted);font-family:var(--f-mono);font-size:12px;padding-top:1px}
+nav.toc a{color:var(--ink-2);text-decoration:none}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--accent-ink);text-decoration:underline}
+main{min-width:0}
+.col{max-width:68ch}
+header.top{border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:8px}
+.eyebrow{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);letter-spacing:.02em}
+h1{font-family:var(--f-head);font-weight:700;font-size:clamp(30px,4.4vw,44px);line-height:1.08;margin:10px 0 12px;text-wrap:balance}
+.lede{font-size:18px;color:var(--ink-2);margin:0;max-width:62ch}
+h2{font-family:var(--f-head);font-weight:700;font-size:27px;line-height:1.2;margin:64px 0 6px;text-wrap:balance;scroll-margin-top:24px}
+h2 .n{font-family:var(--f-mono);font-weight:500;font-size:15px;color:var(--accent-ink);display:block;margin-bottom:2px}
+h3{font-family:var(--f-head);font-weight:600;font-size:20px;margin:34px 0 4px;text-wrap:balance}
+p{margin:12px 0}
+a{color:var(--accent-ink)}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+code{background:var(--code-bg);padding:1px 5px;border-radius:4px}
+pre.code{background:var(--code-bg);padding:14px 16px;border-radius:6px;overflow-x:auto;font-family:var(--f-mono);font-size:13.5px;line-height:1.5}
+strong{font-weight:600}
+ul,ol{padding-left:22px}
+li{margin:5px 0}
+
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:26px 0 6px}
+.glance div{border-top:3px solid var(--accent);background:var(--panel);padding:12px 14px 14px}
+.glance b{display:block;font-family:var(--f-head);font-size:15px;margin-bottom:3px}
+.glance span{font-size:14.5px;color:var(--ink-2);line-height:1.5}
+
+figure{margin:26px 0;background:#fcfcfb;border:1px solid var(--rule);border-radius:6px;padding:12px;max-width:100%}
+figure img{display:block;width:100%;height:auto}
+figcaption{font-size:14px;color:#4a5560;margin-top:8px;line-height:1.5}
+.tbl{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th{text-align:left;font-family:var(--f-head);font-weight:600;font-size:14px;color:var(--ink-2);border-bottom:2px solid var(--ink);padding:7px 10px 6px 0}
+td{border-bottom:1px solid var(--rule);padding:8px 10px 8px 0;vertical-align:top}
+td.num,th.num{text-align:right}
+.note{border-left:3px solid var(--amber);background:var(--amber-bg);padding:10px 14px;margin:18px 0;font-size:15px}
+.warn{border-left:3px solid var(--red);background:var(--red-bg);padding:10px 14px;margin:18px 0;font-size:15px}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:11.5px;padding:2px 7px;border-radius:10px;white-space:nowrap;font-weight:500}
+.done{background:var(--green-bg);color:var(--green)}
+.part{background:var(--amber-bg);color:var(--amber)}
+.todo{background:var(--red-bg);color:var(--red)}
+dl.terms{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:8px 18px;margin:16px 0}
+dl.terms dt{font-weight:600}
+dl.terms dd{margin:0;color:var(--ink-2)}
+pre.mermaid{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:14px;overflow-x:auto;text-align:center}
+.gap{border-top:1px solid var(--rule);padding:14px 0 4px}
+.gap h4{font-family:var(--f-head);font-size:17px;margin:0 0 4px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.gap p{margin:6px 0}
+footer{margin-top:70px;padding-top:16px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--muted)}
+
+@media (max-width:860px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-block:24px 60px}
+  nav.toc{position:static;border-bottom:1px solid var(--rule);padding-bottom:16px;margin-bottom:20px}
+  nav.toc ol{grid-template-columns:1fr 1fr}
+  dl.terms{grid-template-columns:1fr}
+  dl.terms dd{margin-bottom:8px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <p>Contents</p>
+  <ol>
+    <li><a href="#basics">Demand response from zero</a></li>
+    <li><a href="#old">What was wrong before</a></li>
+    <li><a href="#model">How the new model works</a></li>
+    <li><a href="#realload">The real load</a></li>
+    <li><a href="#checks">Checking the model</a></li>
+    <li><a href="#year">One year in Pune</a></li>
+    <li><a href="#inputs">Effect of each input</a></li>
+    <li><a href="#methods">Sensitivity methods</a></li>
+    <li><a href="#direction">The input direction</a></li>
+    <li><a href="#loss">Where DR loses money</a></li>
+    <li><a href="#compare">Modelled vs real load</a></li>
+    <li><a href="#gaps">Research gaps, simply</a></li>
+    <li><a href="#next">Where to head next</a></li>
+    <li><a href="#limits">Limitations</a></li>
+    <li><a href="#run">Running the code</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="top">
+  <div class="eyebrow">B.Tech Project · Microgrid demand response · NSUT · model v3 (real meter data), November 2026</div>
+  <h1>Microgrid Demand Response Study</h1>
+  <p class="lede">A fixed and tested demand response model for a 150-home residential microgrid in Pune. Its load comes from real smart-meter data (43 homes, 2019) and its weather from the same place and year. The report includes a global sensitivity analysis of which input conditions change the value of demand response, and how the results connect to the research gaps found in the literature review.</p>
+</header>
+
+<div class="glance">
+  <div><b>Tariff design matters most for money</b><span>DR is worth Rs 21,624 a year under the Rule 8A time-of-day tariff, Rs 11,191 under an older ToD design and only Rs 1,110 under a flat tariff.</span></div>
+  <div><b>Shifting beats events for money</b><span>Moving flexible load into cheap solar hours gives Rs 20,083 of the Rs 21,624. Paid AC events give Rs 1,353, and lose money at Rs 15/kWh.</span></div>
+  <div><b>Events matter for the peak</b><span>DR cuts the year's highest outside supply from 79.8 to 72.4 kW. That cut depends on heat, fatigue, trigger level and participation, not on the tariff.</span></div>
+  <div><b>Real load changed the answer</b><span>With modelled load, solar and battery size looked important. With real homes, which peak in the morning and at night, they barely matter for DR.</span></div>
+</div>
+
+<!-- ============================================================ 1 -->
+<section class="col" id="basics">
+<h2><span class="n">Section 1</span>Demand response from zero</h2>
+
+<h3>Electricity demand has peaks</h3>
+<p>Electricity has to be produced at the same moment it is used. Demand is not flat over a day. In Indian homes it rises in the early morning (geysers, cooking), dips at midday, and rises again in the evening and night (lights, TV, fans and AC). The highest point of the day or year is called the <strong>peak</strong>.</p>
+<p>Peaks are expensive. The grid must keep enough power plants, lines and transformers for the peak, even if that capacity is used only a few hours a year. Power bought at peak time costs more. Bulk consumers also pay a <strong>demand charge</strong> on the highest kW they draw in a month.</p>
+
+<h3>What demand response is</h3>
+<p><strong>Demand response (DR)</strong> means customers change when or how much electricity they use, in response to a price or a request, so that the grid does not have to build or buy more supply. Instead of adding a generator, you ask some load to move or pause.</p>
+<p>There are two families:</p>
+<ul>
+  <li><strong>Price-based DR.</strong> The price changes by time of day, and customers move flexible jobs (geyser heating, washing, water pumping, EV charging) to cheap hours. Nobody is told to do anything. The price does the work. A <em>time-of-day (ToD) tariff</em> is the common form.</li>
+  <li><strong>Incentive-based DR.</strong> On stressed hours the operator calls an <em>event</em> and pays customers for each kWh they cut, for example by switching off part of their air-conditioning for a short time.</li>
+</ul>
+
+<h3>Why it matters in India now</h3>
+<ul>
+  <li>Solar now floods the grid at midday, but homes use most power in the morning and at night. Moving load into solar hours uses cheap clean power and lowers the peak.</li>
+  <li>The <strong>Electricity (Rights of Consumers) Amendment Rules, 2023 (Rule 8A)</strong> make ToD tariffs compulsory: from 1 April 2024 for commercial and industrial users above 10 kW, and from 1 April 2025 for most others. Solar hours must be at least 20% cheaper than normal. Peak hours must be at least 20% dearer for commercial users and 10% for others. Maharashtra has set its solar hours at 09:00-17:00.</li>
+  <li>Smart meters under the RDSS scheme make hourly billing and DR events possible, though roll-out is still partial.</li>
+  <li>An Indian field trial with 930 homes in Delhi and Mumbai (IGC, 2024) found that switching ACs off in short events cut household load by 8.5%, with no rebound afterwards, but more people overrode the switch-off as an event went on.</li>
+</ul>
+
+<h3>Microgrid and battery</h3>
+<p>A <strong>microgrid</strong> is a small local power system: a housing society, a campus or an industrial estate with its own rooftop solar, a battery and a connection to the main grid (plus a diesel generator for backup). Its operator buys from the grid at the DISCOM tariff and tries to keep the bill low. A <strong>battery</strong> stores cheap energy and releases it at expensive times, so a battery and DR try to do similar jobs. That is why the two must be studied together.</p>
+
+<h3>Words used in this report</h3>
+<dl class="terms">
+  <dt>Load</dt><dd>Power the customers are using right now (kW).</dd>
+  <dt>Net load</dt><dd>Load minus solar and wind. This is what the battery, grid and diesel must cover.</dd>
+  <dt>Time-of-day tariff</dt><dd>A grid price that depends on the hour: cheap solar hours, normal hours, dear peak hours.</dd>
+  <dt>Demand charge</dt><dd>A monthly charge per kW of the highest grid import that month. Here Rs 250 per kW.</dd>
+  <dt>Trigger level</dt><dd>The net-load level above which the operator calls a DR event.</dd>
+  <dt>Participation</dt><dd>Share of homes enrolled in the DR programme.</dd>
+  <dt>Shiftable share</dt><dd>Share of everyday (non-cooling) load that can be moved to another hour.</dd>
+  <dt>AC flexible share</dt><dd>Share of cooling load that can be switched off in an event.</dd>
+  <dt>Incentive</dt><dd>Rupees paid to customers for each kWh they cut in an event.</dd>
+  <dt>Rebound</dt><dd>Energy that comes back after an event, because rooms must be cooled down again. 0 means nothing comes back, 1 means all of it does.</dd>
+  <dt>Override</dt><dd>Customers switching their AC back on during an event.</dd>
+  <dt>Fatigue</dt><dd>Customers responding less after many event days in a row.</dd>
+  <dt>Discomfort cost</dt><dd>The value of cooling that customers went without. A real loss for them, though the operator does not pay it.</dd>
+  <dt>DR value</dt><dd>The operator's yearly bill without DR minus the bill with DR. The main output of this study.</dd>
+  <dt>Peak cut</dt><dd>How much DR lowers the year's highest supply from outside the microgrid (grid + diesel), in kW.</dd>
+</dl>
+</section>
+
+<!-- ============================================================ 2 -->
+<section class="col" id="old">
+<h2><span class="n">Section 2</span>What was wrong with the old model</h2>
+<p>The original MATLAB model was a clean start, but its rules produced results that a reviewer would not accept. Each problem below was found by running an exact Python copy of it.</p>
+<div class="tbl"><table>
+<thead><tr><th>Old model</th><th>Why it is a problem</th><th>New model</th></tr></thead>
+<tbody>
+<tr><td>One made-up 24-hour day</td><td>Results describe one invented day, not a real place</td><td>8,760 hours of measured load and real weather from the same city and year (Pune, 2019)</td></tr>
+<tr><td>Load typed in by hand</td><td>Nothing was measured</td><td>Smart-meter data from 43 Pune homes (Prayas eMARC)</td></tr>
+<tr><td>70% of shed energy simply disappeared, with no cost to the customer</td><td>All of DR's saving came from deleting energy. With realistic shifting the old DR lost Rs 68 instead of saving Rs 116</td><td>Shifting conserves energy. Only curtailed cooling that never rebounds is lost, and it carries a discomfort cost</td></tr>
+<tr><td>Rebound landed in the very next hour</td><td>It created a new peak: 42.1 kW rose to 43.6 kW</td><td>Rebound is released after the event ends, spread over 3 hours</td></tr>
+<tr><td>Battery never recharged (solar never exceeded load)</td><td>Battery and DR had exactly zero interaction, so the heatmap showed nothing</td><td>Battery charges from solar surplus and cheap grid hours, charge level carried across the year</td></tr>
+<tr><td>Hard if/else trigger on price</td><td>Output jumps, so gradients and active subspaces break</td><td>Trigger ramps smoothly over 5 kW above the trigger level</td></tr>
+<tr><td>Forced one-hour rest after the event cap</td><td>The rest hour fell at a high price, causing the bump in the duration curve</td><td>A daily cap: the most stressed hours of the day are chosen</td></tr>
+<tr><td>Temperature computed but never used</td><td>The "heatwave" just scaled all load by 2% per degree</td><td>Cooling load measured from data and linked to real temperature</td></tr>
+<tr><td>Only cost counted</td><td>No consumer side, no peak</td><td>Operator value, social value (with discomfort) and peak cut</td></tr>
+<tr><td>Code did not match the slides and figures</td><td>Figures showed DR below the trigger price and above the cap</td><td>One code base, 14 automatic checks, every figure produced by a script</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ============================================================ 3 -->
+<section id="model">
+<div class="col">
+<h2><span class="n">Section 3</span>How the new model works</h2>
+<p>The model is still rule-based. It is not an optimiser, and that is deliberate: small microgrid controllers often run rules like these, and the model has to be fast because the sensitivity analysis compares a year with DR against a year without DR about 37,000 times. One such comparison takes about 0.03 seconds.</p>
+
+<h3>What data is real and what is modelled</h3>
+<div class="tbl"><table>
+<thead><tr><th>Input</th><th>Where it comes from</th><th>Real or modelled</th></tr></thead>
+<tbody>
+<tr><td>Household load, hourly</td><td>Prayas Energy Group, eMARC smart meters, Pune city, 2019. 43 homes: 13 basic, 16 with water heaters, 14 with AC. Harvard Dataverse, doi:10.7910/DVN/YJ5SP1, CC0 licence</td><td><span class="chip done">measured</span></td></tr>
+<tr><td>Solar output per kWp, hourly</td><td>EU JRC PVGIS v5.3, ERA5 reanalysis, Pune (18.52 N, 73.86 E), 2019. 1,454 kWh per kWp per year</td><td><span class="chip done">real</span></td></tr>
+<tr><td>Air temperature, hourly</td><td>Same file. 7.9 to 42.0 degC, mean 24.5 degC</td><td><span class="chip done">real</span></td></tr>
+<tr><td>Wind speed, hourly</td><td>Same file. Urban wind is weak, so a 10 kW turbine gives very little</td><td><span class="chip done">real</span></td></tr>
+<tr><td>Split of load into cooling and everyday parts</td><td>Degree-hour regression on the measured load and temperature (Section 4)</td><td><span class="chip part">estimated</span></td></tr>
+<tr><td>Grid price</td><td>Rule 8A: solar hours 09-17 at 20% off Rs 8.50, peak 18-24 at +20%. Also an older ToD design and a flat tariff</td><td><span class="chip part">rule-based</span></td></tr>
+</tbody></table></div>
+
+<h3>The files</h3>
+</div>
+<pre class="mermaid">
+flowchart LR
+  E[("eMARC meter data<br/>43 Pune homes, 2019")] --> PE["prep_emarc.py<br/>15-min blocks to hours"]
+  PE --> PC["prep_community.py<br/>average home, fill gaps,<br/>split cooling vs everyday"]
+  W[("pvgis_pune_2019.json<br/>real weather")] --> PC
+  PC --> D["data.py<br/>150-home load, solar, wind,<br/>temperature, tariff"]
+  W --> D
+  C["config.py<br/>every parameter<br/>and its source"] --> D
+  D --> R["dr_model.py<br/>shifting + events<br/>rebound, override, fatigue"]
+  C --> R
+  R --> P["dispatch.py<br/>battery, grid, diesel rules"]
+  P --> S["simulate.py<br/>costs, DR value,<br/>with vs without DR"]
+  S --> SA["sensitivity.py<br/>OAT, Morris, Sobol,<br/>active subspace, PRIM"]
+  SA --> F["figures.py<br/>all charts"]
+  S --> T["tests.py<br/>14 checks"]
+</pre>
+
+<div class="col">
+<h3>What happens to every day of the year</h3>
+</div>
+<pre class="mermaid">
+flowchart TD
+  A["Start of day: forecast load, solar, price"] --> B["Price-based DR:<br/>move shiftable load out of expensive hours<br/>into the cheapest hours (energy kept the same)"]
+  B --> C["Net load = load - solar - wind"]
+  C --> E{"Net load above<br/>trigger level?"}
+  E -- no --> G["No event today.<br/>Fatigue recovers by half"]
+  E -- yes --> H["Pick the most stressed hours,<br/>at most 'max event hours'"]
+  H --> I["Curtail cooling: flexible share x participation<br/>x fatigue x stress ramp"]
+  I --> J["Override: each extra hour,<br/>fewer people keep their AC off"]
+  J --> K["Rebound: part of the cut returns<br/>in the 3 hours after the event"]
+  K --> L["Fatigue shrinks for tomorrow"]
+  G --> M["Hour by hour dispatch"]
+  L --> M
+  M --> N["1. solar first  2. surplus charges battery<br/>3. cheap hour: charge from grid<br/>4. peak hour or above 50 kW: battery discharges<br/>5. grid up to 70 kW  6. diesel above that"]
+  N --> O["Add up: energy bill + demand charge<br/>+ diesel + incentives paid"]
+</pre>
+
+<div class="col">
+<h3>The demand response rules in plain words</h3>
+<p><strong>Shifting (every day).</strong> In each hour, the amount that leaves is <code>shiftable share x participation x everyday load x response</code>. The response grows with the price gap between that hour and the cheapest hour, and reaches full strength once the gap is 40% of the normal rate. Under Rule 8A the gap is 40% (peak +20%, solar -20%), so shifting is at full strength. Under a flat tariff there is no gap, so nothing moves. The moved energy is spread over the cheapest hours of the same day. The daily total never changes.</p>
+<p><strong>Events (stressed days only).</strong> Stress is <code>(net load - trigger level) / 5 kW</code>, kept between 0 and 1. On a stressed day the operator picks the highest-stress hours, up to the daily cap. In each event hour the cooling cut is <code>AC flexible share x participation x fatigue x stress x cooling load</code>. In the second event hour it is multiplied by <code>(1 - override rate)</code>, in the third by <code>(1 - override rate)<sup>2</sup></code>, and so on. A share <code>rebound</code> of the total cut comes back in the 3 hours after the event. Customers are paid the incentive for every kWh actually cut.</p>
+<p><strong>Battery.</strong> It charges from any solar surplus, and from the grid in the cheapest hours while total import stays under 35 kW. It discharges in peak hours, and whenever import would pass 50 kW, to keep the monthly demand charge down. Its charge level carries over from hour to hour for the whole year.</p>
+
+<h3>Default values</h3>
+<div class="tbl"><table>
+<thead><tr><th>Group</th><th>Parameter</th><th class="num">Default</th><th>Range tested</th></tr></thead>
+<tbody>
+<tr><td>Programme</td><td>Trigger level</td><td class="num">50 kW</td><td>40-65 kW (net load: 90th percentile 43.8, 99th 58.1)</td></tr>
+<tr><td>Programme</td><td>AC flexible share</td><td class="num">0.30</td><td>0.10-0.50</td></tr>
+<tr><td>Programme</td><td>Participation</td><td class="num">0.70</td><td>0.20-1.00</td></tr>
+<tr><td>Programme</td><td>Incentive</td><td class="num">Rs 6/kWh</td><td>Rs 0-15 (IGC trial used Rs 6)</td></tr>
+<tr><td>Programme</td><td>Max event hours per day</td><td class="num">4</td><td>1-6</td></tr>
+<tr><td>Programme</td><td>Shiftable share</td><td class="num">0.08</td><td>0-0.15</td></tr>
+<tr><td>Tariff</td><td>Peak multiplier</td><td class="num">1.20</td><td>1.0-1.4 (Rule 8A: at least 1.1 to 1.2)</td></tr>
+<tr><td>Tariff</td><td>Solar rebate</td><td class="num">0.20</td><td>0-0.30 (Rule 8A: at least 0.2)</td></tr>
+<tr><td>Behaviour</td><td>Rebound</td><td class="num">0.40</td><td>0-1 (India AC trial: about 0)</td></tr>
+<tr><td>Behaviour</td><td>Override rate</td><td class="num">0.25</td><td>0-0.5 (IGC: 73% fell to 45%)</td></tr>
+<tr><td>Behaviour</td><td>Fatigue rate</td><td class="num">0.05</td><td>0-0.2 (Norway trial: about 0)</td></tr>
+<tr><td>Behaviour</td><td>Discomfort cost</td><td class="num">Rs 8/kWh</td><td>Rs 0-20</td></tr>
+<tr><td>System</td><td>Solar size</td><td class="num">40 kWp</td><td>10-60 kWp</td></tr>
+<tr><td>System</td><td>Battery size</td><td class="num">50 kWh</td><td>0-100 kWh (power = 0.25 x size)</td></tr>
+<tr><td>System</td><td>Heat offset</td><td class="num">0 degC</td><td>0-4 degC added to 2019</td></tr>
+<tr><td>System</td><td>Demand charge</td><td class="num">Rs 250/kW-month</td><td>Rs 100-400</td></tr>
+<tr><td>System</td><td>Wind size</td><td class="num">10 kW</td><td>0-20 kW</td></tr>
+</tbody></table></div>
+<p class="note">Rs 8.50/kWh normal rate, Rs 250/kW demand charge, Rs 3/kWh export price and Rs 28/kWh diesel are placeholders of the right size. Replace them with the current MERC (Maharashtra) tariff order before publishing.</p>
+</div>
+</section>
+
+<!-- ============================================================ 4 -->
+<section id="realload">
+<div class="col">
+<h2><span class="n">Section 4</span>The real load</h2>
+<p><strong>Where it comes from.</strong> Prayas Energy Group installed eMARC meters in homes in Maharashtra and Uttar Pradesh and published 15-minute load data. This study uses every whole-house meter in Pune city for 2019: 43 homes. The Uttar Pradesh homes in the dataset have no air-conditioners, so Pune was chosen.</p>
+<p><strong>How the community is built.</strong></p>
+<ol>
+  <li>The four 15-minute readings in each hour are averaged into one hourly value per home.</li>
+  <li>For each hour of 2019, the reporting homes are averaged into one "average home". About 40 homes report in a typical hour.</li>
+  <li>127 hours (1.4% of the year) had fewer than 10 homes reporting or no data. Each is filled with the average of the same hour on the same kind of day (weekday or weekend) within a week either side.</li>
+  <li>The average home is multiplied by 150 to make the community: mean 30.9 kW, peak 79.9 kW (28 April, 22:00), 270 MWh a year.</li>
+</ol>
+<p><strong>Splitting off the cooling part.</strong> DR events cut cooling, so the model needs to know how much of the load is cooling. The meters measure only the total, so the split is estimated with a <em>degree-hour regression</em>, a standard method:</p>
+<pre class="code">load(t) = a[hour, weekday or weekend] + b[hour] x max(T(t) - Tc, 0)</pre>
+<p>The comfort temperature <code>Tc</code> is chosen to fit best: 21.5 degC. The fit explains 69% of the hourly variation (R<sup>2</sup> = 0.69). Cooling is the <code>b</code> term, and everyday load is the rest, so the two always add up to the measured load. Cooling (AC and fans) is 18% of yearly energy. Its slope is largest between midnight and 05:00, which matches Indian homes running AC in bedrooms at night.</p>
+<p>The heat-offset input uses the same slope: adding 2 degC adds <code>b[hour] x 2</code> kW per home in every hour that is already above 21.5 degC.</p>
+</div>
+<figure>
+  <img src="figures/fig09_real_load.png" alt="Left: average daily load in April and December with the cooling part. Right: monthly energy split into everyday and cooling load." loading="lazy">
+  <figcaption>The real community load. Homes peak in the early morning (water heating) and late at night (AC in April). Cooling is large from March to June and small in winter. The small winter afternoon cooling is fans.</figcaption>
+</figure>
+</section>
+
+<!-- ============================================================ 5 -->
+<section class="col" id="checks">
+<h2><span class="n">Section 5</span>Checking the model</h2>
+<p><code>python tests.py</code> runs 14 checks. All 14 pass.</p>
+<ol>
+  <li>Energy balance every hour: load equals solar + wind + battery + grid + diesel + unserved - export (largest error 7 x 10<sup>-15</sup> kW).</li>
+  <li>Battery charge level stays between 10% and 95%.</li>
+  <li>Battery power never goes above its rating.</li>
+  <li>Shifting keeps each day's energy the same.</li>
+  <li>Rebound energy equals rebound share x curtailed energy.</li>
+  <li>Energy removed by DR equals only the cooling given up.</li>
+  <li>With 100% rebound and no shifting, no energy is removed.</li>
+  <li>Curtailment happens only in event hours.</li>
+  <li>Curtailment never exceeds the cooling load.</li>
+  <li>The daily event-hour cap is respected.</li>
+  <li>Zero participation gives exactly zero DR value.</li>
+  <li>A 0 kWh battery runs and never charges.</li>
+  <li>At the measured temperature, the model's load equals the metered load exactly (largest error 1.4 x 10<sup>-14</sup> kW).</li>
+  <li>Hotter weather only adds cooling load and leaves everyday load unchanged.</li>
+</ol>
+</section>
+
+<!-- ============================================================ 6 -->
+<section class="col" id="year">
+<h2><span class="n">Section 6</span>One year in Pune with default settings</h2>
+<div class="tbl"><table>
+<thead><tr><th>Cost item (Rs per year)</th><th class="num">Without DR</th><th class="num">With DR</th><th class="num">Change</th></tr></thead>
+<tbody>
+<tr><td>Energy bought minus solar sold</td><td class="num">18,24,209</td><td class="num">18,04,671</td><td class="num">-19,538</td></tr>
+<tr><td>Demand charge</td><td class="num">1,70,836</td><td class="num">1,66,781</td><td class="num">-4,055</td></tr>
+<tr><td>Diesel</td><td class="num">483</td><td class="num">66</td><td class="num">-417</td></tr>
+<tr><td>Incentives paid</td><td class="num">0</td><td class="num">2,386</td><td class="num">+2,386</td></tr>
+<tr><td><strong>Total</strong></td><td class="num"><strong>19,95,528</strong></td><td class="num"><strong>19,73,904</strong></td><td class="num"><strong>-21,624</strong></td></tr>
+</tbody></table></div>
+<p>DR saves Rs 21,624, which is 1.08% of the bill. 5,893 kWh are shifted in the year. Events run for 224 hours on 85 days and cut 398 kWh of cooling, of which 159 kWh rebound later. Most event hours fall between 22:00 and 02:00 and between 06:00 and 08:00, when solar is not available and homes are at their busiest.</p>
+<p>DR also cuts the year's highest outside supply (grid + diesel) from 79.8 kW to 72.4 kW, which is 9%.</p>
+<p>Split by type, shifting alone is worth Rs 20,083 and events alone Rs 1,353. With an incentive of Rs 15/kWh, events alone lose Rs 2,374.</p>
+</section>
+<figure>
+  <img src="figures/fig01_week.png" alt="Four stacked panels for one April week: load with and without DR, solar, grid import and event hours; grid price steps; temperature; battery charge level." loading="lazy">
+  <figcaption>The April week with the most event hours. Red dots are event hours, mostly late at night. Midday load with DR sits above load without DR, because shifted jobs move into cheap solar hours. The battery charges at midday and empties in the 18:00-24:00 peak.</figcaption>
+</figure>
+
+<!-- ============================================================ 7 -->
+<section id="inputs">
+<div class="col">
+<h2><span class="n">Section 7</span>Effect of each input condition</h2>
+<p>Start with simple what-if cases. Each changes one thing from the default and keeps everything else the same.</p>
+</div>
+<figure>
+  <img src="figures/fig07_scenarios.png" alt="Horizontal bars of yearly DR value for eleven what-if cases." loading="lazy">
+  <figcaption>Yearly DR value in eleven what-if cases.</figcaption>
+</figure>
+<div class="col">
+<div class="tbl"><table>
+<thead><tr><th>Case</th><th class="num">DR value</th><th class="num">Peak cut</th><th>What it means</th></tr></thead>
+<tbody>
+<tr><td>Default (Rule 8A)</td><td class="num">Rs 21,624</td><td class="num">7.5 kW</td><td>Reference point.</td></tr>
+<tr><td>Older ToD design</td><td class="num">Rs 11,191</td><td class="num">7.8 kW</td><td>A peak/off-peak design (Delhi-style windows) puts the cheap block at the wrong time for solar. Half the money, same peak cut.</td></tr>
+<tr><td>Flat tariff</td><td class="num">Rs 1,110</td><td class="num">5.2 kW</td><td>No price gap, so no reason to shift. Events still cut the peak.</td></tr>
+<tr><td>No battery</td><td class="num">Rs 23,436</td><td class="num">7.5 kW</td><td>With no battery, DR has a little more arbitrage work to do.</td></tr>
+<tr><td>100 kWh battery</td><td class="num">Rs 19,648</td><td class="num">7.5 kW</td><td>The battery already moves energy to cheap hours, so 16% less is left for DR.</td></tr>
+<tr><td>Heatwave +4 degC</td><td class="num">Rs 34,484</td><td class="num">1.2 kW</td><td>Event hours jump from 224 to 870. DR avoids Rs 17,092 of diesel, so value rises 59%. The peak is now too big for DR to cut much.</td></tr>
+<tr><td>Full rebound</td><td class="num">Rs 19,532</td><td class="num">7.5 kW</td><td>All cooling comes back after events.</td></tr>
+<tr><td>No rebound</td><td class="num">Rs 22,984</td><td class="num">7.5 kW</td><td>The Indian AC trial result.</td></tr>
+<tr><td>Incentive Rs 15</td><td class="num">Rs 18,046</td><td class="num">7.5 kW</td><td>Higher payouts eat into the saving.</td></tr>
+<tr><td>Events only in peak hours</td><td class="num">Rs 20,855</td><td class="num">5.7 kW</td><td>Fewer events (142 hours). Night stress after midnight is then missed, so the peak cut shrinks.</td></tr>
+<tr><td>Modelled load (previous version, Delhi)</td><td class="num">Rs 15,059</td><td class="num">0.3 kW</td><td>The temperature-built load gave a different picture. Section 11 compares the two.</td></tr>
+</tbody></table></div>
+</div>
+<figure>
+  <img src="figures/fig02_tariffs.png" alt="Step lines of hourly price for flat, older ToD and Rule 8A tariffs." loading="lazy">
+  <figcaption>The three tariffs. Rule 8A puts its cheap block in solar hours and its dear block in the evening.</figcaption>
+</figure>
+<figure>
+  <img src="figures/fig06_battery_vs_dr.png" alt="Lines of DR value against battery size for three AC flexible shares, all falling slowly as the battery grows." loading="lazy">
+  <figcaption>DR value falls slowly as the battery grows, for every AC flexible share: 16% less from 0 to 100 kWh. With modelled load it fell 35%.</figcaption>
+</figure>
+</section>
+
+<!-- ============================================================ 8 -->
+<section id="methods">
+<div class="col">
+<h2><span class="n">Section 8</span>Sensitivity methods, explained simply</h2>
+<p>What-if cases change one thing at a time. Real uncertainty is different: tariff, behaviour, battery size and weather are all uncertain together. Sensitivity analysis asks, across thousands of random but realistic microgrids, which inputs make DR value go up and down. Four methods were used, from cheapest to most detailed.</p>
+
+<h3>One-at-a-time (OAT)</h3>
+<p>Move one input from its lowest to its highest value, keep the rest at default, and see how far DR value moves. This is what the old project did. It is easy, but it only looks along lines through the default point, so it misses effects that appear only when two inputs change together.</p>
+
+<h3>Morris screening</h3>
+<p>Take random walks through the input space, changing one input per step, and record how much DR value jumps each time. <strong>mu*</strong> is the average size of the jump, which shows importance. <strong>sigma</strong> is how much that jump varies from place to place, which shows that the input's effect depends on the others. 1,080 runs.</p>
+</div>
+<figure>
+  <img src="figures/fig04_morris.png" alt="Scatter of Morris mu-star against sigma for 17 inputs." loading="lazy">
+  <figcaption>Morris screening. Shiftable share, participation and solar rebate stand far apart from the rest.</figcaption>
+</figure>
+<div class="col">
+<h3>Sobol indices</h3>
+<p>Run the model on 1,024 x 19 = 19,456 random input sets (plus 6,144 more for pairs), and split the variation in the output into shares:</p>
+<ul>
+  <li><strong>S1 (first-order)</strong>: share of the variation caused by this input on its own.</li>
+  <li><strong>ST (total)</strong>: share caused by this input alone <em>plus</em> every interaction it is part of.</li>
+  <li><strong>ST - S1</strong> large means the input matters mostly through combinations.</li>
+  <li><strong>1 - sum of all S1</strong> is the share that only exists in combinations, which is what OAT cannot see.</li>
+</ul>
+<p>The error bars are 95% bootstrap intervals from 300 resamples. Two outputs were analysed: money (DR value) and the peak cut.</p>
+</div>
+<figure>
+  <img src="figures/fig03_sobol.png" alt="Two panels of horizontal bars: Sobol total index for DR value and for peak cut, coloured by input group, with first-order dots and error bars." loading="lazy">
+  <figcaption>Sobol indices. Across all random microgrids, yearly DR value has a mean of Rs 14,785, a median of Rs 10,939 and a 5-95% range of Rs 977 to Rs 42,393. It is negative in only 1.5% of cases. The peak cut has a mean of 1.8 kW and a 5-95% range of 0 to 6.2 kW.</figcaption>
+</figure>
+<div class="col">
+<h3>Money: what moves DR value</h3>
+<div class="tbl"><table>
+<thead><tr><th>Input</th><th class="num">S1</th><th class="num">ST</th><th>In one sentence</th></tr></thead>
+<tbody>
+<tr><td>Shiftable share</td><td class="num">0.27</td><td class="num">0.40</td><td>The biggest lever: how much everyday load can move.</td></tr>
+<tr><td>Solar rebate</td><td class="num">0.18</td><td class="num">0.29</td><td>A deeper solar-hour discount makes shifting pay more.</td></tr>
+<tr><td>Participation</td><td class="num">0.19</td><td class="num">0.27</td><td>Multiplies both shifting and events.</td></tr>
+<tr><td>Peak multiplier</td><td class="num">0.05</td><td class="num">0.08</td><td>A dearer peak raises the value of moving load out of it.</td></tr>
+<tr><td>Heat offset</td><td class="num">0.00</td><td class="num">0.06</td><td>Only through combinations: hotter weather matters when the grid limit is reached and diesel would run.</td></tr>
+<tr><td>Fatigue rate</td><td class="num">0.00</td><td class="num">0.04</td><td>Matters once events are frequent, as on hot days.</td></tr>
+<tr><td>Incentive</td><td class="num">0.01</td><td class="num">0.03</td><td>Only for events.</td></tr>
+<tr><td>Solar size, rebound, AC share</td><td class="num">&lt;0.01</td><td class="num">0.01-0.02</td><td>Small, because home peaks are at night and in the morning.</td></tr>
+<tr><td>Battery, trigger, event cap, demand charge, override, wind</td><td class="num">~0</td><td class="num">&lt;0.01</td><td>Almost no effect on money.</td></tr>
+<tr><td>Discomfort cost</td><td class="num">0</td><td class="num">0</td><td>Correct: it changes social value, not the operator's bill.</td></tr>
+</tbody></table></div>
+<p>The S1 values add up to 0.71, so 29% of the variation comes only from inputs acting together. The largest pair is solar rebate x shiftable share (second-order index 0.073): a discount is worth little without load to move, and movable load is worth little without a discount. In the new model, OAT ranks the top inputs almost the same as Sobol, but it cannot see that 29%.</p>
+
+<h3>Peak: what moves the peak cut</h3>
+<p>The ranking is completely different. Heat offset (ST 0.54), fatigue (0.32), trigger level (0.22), participation (0.21), AC flexible share (0.17), rebound (0.16) and max event hours (0.11) lead. The tariff and battery hardly matter here. 48% of the variation comes from combinations, so peak results depend strongly on several event settings at once.</p>
+<p class="note"><strong>Main message:</strong> the money and the peak are driven by different levers. Money comes from price-based shifting and tariff design. Peak relief comes from event design (trigger, AC share, event hours) and from customer behaviour (fatigue, rebound) on hot days. A DR programme has to be designed for both, and a study that looks at money alone would conclude that events do not matter.</p>
+</div>
+</section>
+
+<!-- ============================================================ 9 -->
+<section id="direction">
+<div class="col">
+<h2><span class="n">Section 9</span>The input direction (active subspace)</h2>
+<p>This is the idea you started with: change the inputs together, in one direction, and see which direction changes DR value the most.</p>
+<p><strong>How it is found.</strong> At 300 random microgrids, nudge each input a little and measure the slope of DR value (the gradient). Average how the slopes point, using the matrix <code>C = average of (gradient x gradient<sup>T</sup>)</code>. The eigenvectors of C are directions in input space. The eigenvalue says how strongly DR value changes along each one. The top eigenvector, <strong>w1</strong>, is the single most important direction. Inputs are scaled 0-1 first so that kW and rupees are comparable. The integer event cap and the discomfort cost are held fixed, because one is not smooth and the other does not affect the bill.</p>
+</div>
+<figure>
+  <img src="figures/fig05_active_subspace.png" alt="Four panels: eigenvalue shares; DR value against position along direction 1 with cubic fit; bar chart of direction 1 weights for the new model; same for the old model." loading="lazy">
+  <figcaption>(a) Direction 1 carries 61.5% of all sensitivity (95% interval 55-69%), direction 2 about 18%. (b) Along direction 1 alone, 800 fresh random microgrids follow one curve (R<sup>2</sup> = 0.85). (c) The weights of direction 1 in the new model with real load. (d) The same in the old model.</figcaption>
+</figure>
+<div class="col">
+<h3>What the direction says</h3>
+<p>To raise DR value fastest, move along <strong>direction 1</strong>:</p>
+<ul>
+  <li>more shiftable load (weight +0.57)</li>
+  <li>a bigger solar-hour rebate (+0.53)</li>
+  <li>more participation (+0.45)</li>
+  <li>a higher peak multiplier (+0.28)</li>
+  <li>hotter weather (+0.18) and more solar (+0.14)</li>
+</ul>
+<p>and away from:</p>
+<ul>
+  <li>more fatigue (-0.15)</li>
+  <li>a higher incentive (-0.11)</li>
+  <li>more rebound (-0.09)</li>
+  <li>a bigger battery (-0.08)</li>
+</ul>
+<p>In plain words: <em>DR pays most where the ToD price gap is wide, many homes take part and much everyday load can move, and where customers keep responding to events without tiring or rebounding.</em> One number, a home's position along this direction, predicts 85% of the variation in yearly DR value.</p>
+<p><strong>Direction 2</strong> (18%) is almost purely fatigue (weight 0.93). Fatigue acts on its own axis: it matters on hot, event-heavy days and is separate from the tariff story.</p>
+
+<h3>The direction rotated after the fixes</h3>
+<p>In the old model, direction 1 (83% of sensitivity) was only about behaviour and payment: more shed cap and participation, less rebound and incentive. Battery, solar and wind weights were exactly zero. After the fixes, and with real load, the direction is led by shifting, tariff design and participation. The old answer was mostly a product of its broken rules.</p>
+<p class="note">The weights have uncertainty (the 95% interval for shiftable share is 0.53 to 0.60, for fatigue -0.27 to -0.07), and the direction depends on the ranges chosen for each input. Report both with the result.</p>
+</div>
+</section>
+
+<!-- ============================================================ 10 -->
+<section id="loss">
+<div class="col">
+<h2><span class="n">Section 10</span>Where DR loses money</h2>
+<p>With real load, DR loses money in only 1.5% of the 1,024 random microgrids. A rule-finding method called <strong>PRIM</strong> (Patient Rule Induction Method) shrinks a box around those cases step by step. The box it found holds all of the loss cases in 6% of the input space:</p>
+<ul>
+  <li>incentive at or above Rs 5.8 per kWh</li>
+  <li>rebound at or above 0.53 (most of the cut comes back)</li>
+  <li>AC flexible share at or above 0.22 (large events)</li>
+  <li>shiftable share at or below 0.12 and solar rebate at or below 0.25 (little shifting income to cover the loss)</li>
+</ul>
+<p>Inside the box, 24% of microgrids lose money, against 1.5% overall.</p>
+<p>The reason: an event saves the price of the energy it cuts, but if most of that energy comes back a few hours later, the operator has paid the incentive and still buys most of the energy. Paying more than about Rs 6 per kWh only makes sense if the rebound is small, which is what the Indian AC trial found.</p>
+</div>
+<figure>
+  <img src="figures/fig08_profit_map.png" alt="Heatmap of the percentage of random microgrids losing money, by incentive and rebound." loading="lazy">
+  <figcaption>Share of random microgrids where DR loses money, by incentive and rebound, with all other inputs random (80 microgrids per cell). Loss risk appears only toward the top-right: high incentive with high rebound.</figcaption>
+</figure>
+<div class="col">
+<p><strong>Design rule for the operator:</strong> keep the event incentive below about Rs 6/kWh unless the rebound has been measured to be low. Price-based shifting under Rule 8A is profitable in almost every case.</p>
+</div>
+</section>
+
+<!-- ============================================================ 11 -->
+<section class="col" id="compare">
+<h2><span class="n">Section 11</span>Modelled load against real load</h2>
+<p>The previous version of this model used Delhi 2023 weather and a load built from temperature. Replacing it with measured homes changed several conclusions. This is a finding worth reporting by itself: conclusions about DR depend on using real load shapes.</p>
+<div class="tbl"><table>
+<thead><tr><th>Result</th><th class="num">Modelled load (Delhi)</th><th class="num">Real load (Pune)</th></tr></thead>
+<tbody>
+<tr><td>Yearly DR value</td><td class="num">Rs 15,059</td><td class="num">Rs 21,624</td></tr>
+<tr><td>From shifting / from events</td><td class="num">Rs 14,020 / Rs 668</td><td class="num">Rs 20,083 / Rs 1,353</td></tr>
+<tr><td>Event hours in the year</td><td class="num">90</td><td class="num">224</td></tr>
+<tr><td>Peak cut</td><td class="num">0.3 kW</td><td class="num">7.5 kW</td></tr>
+<tr><td>DR value drop, battery 0 to 100 kWh</td><td class="num">35%</td><td class="num">16%</td></tr>
+<tr><td>Sobol ST, solar size</td><td class="num">0.20</td><td class="num">0.02</td></tr>
+<tr><td>Sobol ST, battery size</td><td class="num">0.07</td><td class="num">0.01</td></tr>
+<tr><td>Sobol ST, heat offset</td><td class="num">0.02</td><td class="num">0.06</td></tr>
+<tr><td>Sobol ST, fatigue</td><td class="num">0.01</td><td class="num">0.04</td></tr>
+<tr><td>Share from interactions (1 - sum S1)</td><td class="num">26%</td><td class="num">29%</td></tr>
+<tr><td>Random cases where DR loses money</td><td class="num">5.9%</td><td class="num">1.5%</td></tr>
+<tr><td>Direction 1 share / 1-D fit R<sup>2</sup></td><td class="num">58% / 0.70</td><td class="num">62% / 0.85</td></tr>
+</tbody></table></div>
+<p><strong>Why it changed.</strong> The modelled load peaked in the afternoon, when solar is strong, so solar size and the battery looked important. Real Indian homes peak in the early morning (water heating) and late at night (bedroom AC), when there is no solar. So events fall at night, the battery is usually empty by then, and solar matters little for DR. Heat and fatigue matter more because hot nights call many more events.</p>
+</section>
+
+<!-- ============================================================ 12 -->
+<section class="col" id="gaps">
+<h2><span class="n">Section 12</span>The research gaps, in simple language</h2>
+<p>The literature review found 11 gaps. For each one: what it means, and what this model now shows.</p>
+
+<div class="gap"><h4>1. Nobody has used active subspaces on DR value <span class="chip done">shown here</span></h4>
+<p><strong>Simply:</strong> papers check inputs one by one, but nobody has looked for the combined input direction that moves DR value most.</p>
+<p><strong>Here:</strong> Section 9 finds it with real Indian load, with uncertainty bars and a check on fresh data (R<sup>2</sup> = 0.85). It also shows that the direction rotates once the model is fixed.</p></div>
+
+<div class="gap"><h4>2. Nobody puts programme, behaviour and system inputs into one sensitivity study <span class="chip done">shown here</span></h4>
+<p><strong>Simply:</strong> papers vary either the programme (incentive, trigger), or customer behaviour, or the equipment, never all together with DR value as the result.</p>
+<p><strong>Here:</strong> 17 inputs from all four groups go into one Sobol analysis, for two outputs (money and peak). The nearest paper, Huang et al. 2025, varied only device efficiencies.</p></div>
+
+<div class="gap"><h4>3. Nobody has mapped where DR stops paying <span class="chip done">shown here</span></h4>
+<p><strong>Simply:</strong> papers give one best design, not a map of safe and unsafe regions.</p>
+<p><strong>Here:</strong> the PRIM box and the incentive x rebound map in Section 10.</p></div>
+
+<div class="gap"><h4>4. Nobody has measured how much one-at-a-time sweeps miss for DR <span class="chip done">shown here</span></h4>
+<p><strong>Simply:</strong> experts say OAT is weak, but nobody has put a number on it for DR.</p>
+<p><strong>Here:</strong> 42% in the old model, 29% for money and 48% for the peak in the fixed model with real load.</p></div>
+
+<div class="gap"><h4>5. Nobody has measured how a battery and DR affect each other <span class="chip done">shown here</span></h4>
+<p><strong>Simply:</strong> do batteries and DR help each other, or compete?</p>
+<p><strong>Here:</strong> they compete mildly. 0 to 100 kWh of battery cuts DR value by 16% with real load, against 35% with modelled load. The answer depends on when the homes use power.</p></div>
+
+<div class="gap"><h4>6. Fatigue and the daily event cap have never been designed together <span class="chip part">partly</span></h4>
+<p><strong>Simply:</strong> if customers tire of repeated events, how many event hours should an operator call?</p>
+<p><strong>Here:</strong> fatigue is the second most important input for the peak cut (ST 0.32) and forms its own active direction. That makes this gap stronger than before. Still to do: optimise the event cap against fatigue, with fatigue ranges from field data.</p></div>
+
+<div class="gap"><h4>7. Nobody has tested India's Rule 8A tariff design space <span class="chip part">partly</span></h4>
+<p><strong>Simply:</strong> is a 20% solar discount enough? Which state's ToD design works best with DR?</p>
+<p><strong>Here:</strong> solar rebate and peak multiplier rank 2nd and 4th for money. Rule 8A nearly doubles DR value against an older ToD design. Still to do: each state's actual design, the real MERC numbers, and where the windows sit.</p></div>
+
+<div class="gap"><h4>8. Indian customer data is not in any model <span class="chip done">largely done</span></h4>
+<p><strong>Simply:</strong> models use Western load shapes and behaviour.</p>
+<p><strong>Here:</strong> the load is now measured Indian household data, and the behaviour ranges include the Indian trial numbers. Still to do: estimate shiftable share and AC flexibility from appliance-level data.</p></div>
+
+<div class="gap"><h4>9. Temperature-dependent AC flexibility with a battery, in an Indian climate <span class="chip done">largely done</span></h4>
+<p><strong>Simply:</strong> on hotter days there is more AC to switch off. Does that change DR value?</p>
+<p><strong>Here:</strong> cooling load is fitted to real Pune temperature. Heat is the top driver of the peak cut, and a +4 degC year raises DR value by 59% through avoided diesel. Still to do: comfort limits on very hot nights.</p></div>
+
+<div class="gap"><h4>10. DR value is reported for a few days, not across a year <span class="chip part">partly</span></h4>
+<p><strong>Simply:</strong> one "typical day" hides the spread between days.</p>
+<p><strong>Here:</strong> every run covers 8,760 measured hours. Still to do: report how value is spread over days and seasons, and add 2018 (eMARC has Pune city data for 2018 too).</p></div>
+
+<div class="gap"><h4>11. Designs that stay good when customer behaviour is unknown <span class="chip todo">not yet</span></h4>
+<p><strong>Simply:</strong> choose programme settings that still work if rebound or participation turn out different.</p>
+<p><strong>Here:</strong> not done. It needs an optimiser on top of this model. A good second paper.</p></div>
+</section>
+
+<!-- ============================================================ 13 -->
+<section class="col" id="next">
+<h2><span class="n">Section 13</span>Where to head next</h2>
+<p>The recommended paper from the literature review still fits, and the real-data results give it a sharper story:</p>
+<p class="note"><strong>Working title:</strong> Which levers move demand-response value? Global sensitivity, active subspaces and profitability regions for an Indian residential microgrid under Rule 8A time-of-day tariffs.</p>
+<p><strong>Main claims the results already support:</strong></p>
+<ol>
+  <li>For money, price-based shifting under Rule 8A dominates, and tariff design (solar rebate, peak multiplier) is among the top four levers.</li>
+  <li>For the peak, a different set of levers leads: heat, fatigue, trigger level, participation, AC share and rebound.</li>
+  <li>One active direction explains 62% of the sensitivity and 85% of DR value. It rotates away from the behaviour-only direction of a simple model.</li>
+  <li>Event DR loses money only with high incentives and high rebound, a region that the Indian trial evidence (no rebound) avoids.</li>
+  <li>Modelled load overstates the role of solar and battery for DR. Measured load reverses that.</li>
+  <li>OAT misses 29% (money) to 48% (peak) of the variation.</li>
+</ol>
+<p><strong>Steps before writing it up, in order:</strong></p>
+<ol>
+  <li><strong>Put in the real tariff.</strong> Use the current MERC order: energy rate, the residential ToD windows and the bulk-supply demand charge.</li>
+  <li><strong>Give shifting a cost.</strong> Right now moving load costs customers nothing, and shifting is the top lever, so this matters most. Add an inconvenience cost per kWh moved as an uncertain input.</li>
+  <li><strong>Pin down shiftable share.</strong> It is the most important input but has no measured value yet. Look for appliance-level water-heater data, or treat it as a design target.</li>
+  <li><strong>Check the rules against an optimiser.</strong> Solve the same year with a MILP (your planned future work) and see whether the top inputs and direction stay the same.</li>
+  <li><strong>Add 2018.</strong> eMARC has Pune city data for 2018, so download PVGIS 2018 weather and repeat.</li>
+  <li><strong>Run the novelty checks.</strong> The Scopus and IEEE Xplore queries listed in the literature review report.</li>
+</ol>
+<p>A first version could go to a conference (IEEE ISGT-Asia, NPSC or INDICON), then a journal version to IEEE Access, Energies or Sustainable Energy, Grids and Networks.</p>
+</section>
+
+<!-- ============================================================ 14 -->
+<section class="col" id="limits">
+<h2><span class="n">Section 14</span>Limitations</h2>
+<ul>
+  <li><strong>One sample of homes.</strong> 43 Pune homes, 14 of them with AC (33%), scaled to 150. Averaging smooths individual spikes, which is fair for 150 homes but not for a few. A community with a different AC share would differ.</li>
+  <li><strong>The cooling split is estimated</strong> by regression (R<sup>2</sup> = 0.69), not metered. "Cooling" includes fans.</li>
+  <li><strong>Tariff numbers are placeholders</strong> of the right size, not the current MERC values.</li>
+  <li><strong>Shifting has no customer cost</strong>, so its value is an upper bound.</li>
+  <li><strong>Perfect forecast.</strong> The operator knows the day's load and solar in advance.</li>
+  <li><strong>Rules, not optimisation.</strong> A smarter battery controller could change how much is left for DR.</li>
+  <li><strong>One year</strong> (2019) of load and weather. ERA5 slightly understates temperature extremes.</li>
+  <li><strong>Statistical noise.</strong> Sobol intervals are up to plus or minus 0.08 wide for money and wider for the peak cut.</li>
+</ul>
+</section>
+
+<!-- ============================================================ 15 -->
+<section class="col" id="run">
+<h2><span class="n">Section 15</span>Running the code</h2>
+<p>Everything is in <code>D:\btp-dr-research</code>. It needs Python 3 with numpy, pandas and matplotlib.</p>
+<pre class="code">cd D:\btp-dr-research\model
+python prep_emarc.py     # once: 15-min eMARC blocks -> hourly per home (about 15 s)
+python prep_community.py # once: 150-home load + cooling split
+python tests.py          # 14 checks
+python simulate.py       # one year with defaults, prints the cost table
+python sensitivity.py    # full analysis, about 3 min on 12 cores -> results\sensitivity.json
+python figures.py        # all figures -> figures\</pre>
+<p>To try your own case, change a number in <code>config.py</code>, or in Python:</p>
+<pre class="code">import config, simulate
+p = config.set_param(config.default_params(), 'battery.CapacityKWh', 0.0)
+print(simulate.dr_value(p)['DRValue'])
+
+# the previous modelled-load version:
+p = config.set_param(config.default_params(), 'site.LoadSource', 'delhi_modelled')</pre>
+<div class="tbl"><table>
+<thead><tr><th>Folder</th><th>Contents</th></tr></thead>
+<tbody>
+<tr><td><code>data\</code></td><td>Weather (PVGIS Pune 2019, Delhi 2023), eMARC files in <code>emarc\</code>, the built community profile and cooling fit</td></tr>
+<tr><td><code>model\</code></td><td>prep_emarc, prep_community, config, data, dr_model, dispatch, simulate, sensitivity, figures, tests, legacy_model</td></tr>
+<tr><td><code>results\</code></td><td>sensitivity.json (all numbers in this report), profit_map.json; <code>*_delhi_modelled.json</code> for the previous version</td></tr>
+<tr><td><code>figures\</code></td><td>The nine PNG figures, ready for the project report or slides; <code>delhi_modelled\</code> for the previous version</td></tr>
+<tr><td><code>reports\</code></td><td>This page and the literature-review report</td></tr>
+</tbody></table></div>
+<p>The model is in Python because MATLAB on this PC is a partial install and could not be run. The logic is simple enough to port back to MATLAB file by file.</p>
+</section>
+
+<footer>Load: Prayas (Energy Group), eMARC processed data, Harvard Dataverse, doi:10.7910/DVN/YJ5SP1 (CC0). Weather: EU JRC PVGIS v5.3 (ERA5), Pune 2019. Indian trial evidence: Khanna, Martin and Muûls, IGC policy brief, October 2024. Norway evidence: Hofmann and Lindberg, Energy Policy 184 (2024) 113821. Rule 8A: Electricity (Rights of Consumers) Amendment Rules, 2023. Methods: Saltelli et al., Global Sensitivity Analysis: The Primer (2008); Constantine, Active Subspaces (2015); Friedman and Fisher, PRIM (1999).</footer>
+</main>
+</div>

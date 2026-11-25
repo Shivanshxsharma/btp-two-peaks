@@ -1,0 +1,60 @@
+{
+ "opt": {
+  "battery +10 kWh": {
+   "yearly_cost": 24411.809232376727,
+   "benefit_median": 9617.546951822704,
+   "ratio_5_50_95": [
+    0.08,
+    0.39,
+    0.75
+   ],
+   "best_share": 0.0,
+   "pays_share": 0.0
+  },
+  "solar +5 kWp": {
+   "yearly_cost": 26428.415573822793,
+   "benefit_median": 48382.72635991848,
+   "ratio_5_50_95": [
+    1.43,
+    1.83,
+    2.29
+   ],
+   "best_share": 0.93359375,
+   "pays_share": 1.0
+  },
+  "recruit +10% AC homes": {
+   "yearly_cost": 3222.9742459580402,
+   "benefit_median": 1973.9566659478005,
+   "ratio_5_50_95": [
+    0.14,
+    0.61,
+    1.7
+   ],
+   "best_share": 0.06640625,
+   "pays_share": 0.251953125
+  },
+  "automation (override halved)": {
+   "yearly_cost": 13864.8712297902,
+   "benefit_median": 92.41353571158834,
+   "ratio_5_50_95": [
+    -0.01,
+    0.01,
+    0.05
+   ],
+   "best_share": 0.0,
+   "pays_share": 0.0
+  },
+  "shiftable +2%": {
+   "yearly_cost": 14838.608294704418,
+   "benefit_median": 3987.502908779541,
+   "ratio_5_50_95": [
+    0.04,
+    0.27,
+    0.68
+   ],
+   "best_share": 0.0,
+   "pays_share": 0.001953125
+  }
+ },
+ "any": 1.0
+}

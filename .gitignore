@@ -1,0 +1,13 @@
+# raw data: too large for GitHub, public download (see README)
+data/emarc/load_blocks.csv
+data/emarc/mainline_hourly.csv
+data/ceew/
+
+# python
+__pycache__/
+*.pyc
+
+# local
+*.pkl
+.claude/
+.vscode/

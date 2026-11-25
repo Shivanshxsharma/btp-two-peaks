@@ -1,0 +1,23 @@
+cut_sim                    ev  5505 homes 137  first15min extra kW -0.068 (normal 0.34)  recovered 1h 0.11 2h 0.23 4h 0.36 [0.29 0.43]  adj4h 0.38
+cut_alone                  ev  1455 homes 122  first15min extra kW -0.064 (normal 0.29)  recovered 1h 0.09 2h 0.20 4h 0.30 [0.22 0.39]  adj4h 0.31
+placebo                    ev 23975 homes 139  first15min extra kW 0.005 (normal 0.29)  recovered 1h 0.01 2h 0.02 4h 0.03 [0.01 0.04]  adj4h 0.03
+Aurangabad                 ev  1433 homes  31  first15min extra kW -0.094 (normal 0.37)  recovered 1h 0.08 2h 0.18 4h 0.27 [0.15 0.40]  adj4h 0.29
+Gonda                      ev  1692 homes  17  first15min extra kW -0.068 (normal 0.44)  recovered 1h 0.15 2h 0.31 4h 0.53 [0.44 0.59]  adj4h 0.55
+Kanpur rural               ev   941 homes  17  first15min extra kW -0.081 (normal 0.37)  recovered 1h 0.09 2h 0.21 4h 0.35 [0.16 0.62]  adj4h 0.35
+Pune                       ev  1643 homes  28  first15min extra kW -0.052 (normal 0.22)  recovered 1h 0.04 2h 0.12 4h 0.18 [0.09 0.27]  adj4h 0.18
+Pune city                  ev  1251 homes  44  first15min extra kW -0.047 (normal 0.25)  recovered 1h 0.15 2h 0.28 4h 0.38 [0.29 0.47]  adj4h 0.39
+Basic                      ev  4963 homes  85  first15min extra kW -0.074 (normal 0.34)  recovered 1h 0.09 2h 0.21 4h 0.33 [0.25 0.41]  adj4h 0.35
+Water Heaters but no AC    ev  1152 homes  28  first15min extra kW -0.052 (normal 0.32)  recovered 1h 0.14 2h 0.28 4h 0.45 [0.32 0.53]  adj4h 0.47
+With Air Conditioners      ev   845 homes  24  first15min extra kW -0.052 (normal 0.29)  recovered 1h 0.14 2h 0.26 4h 0.33 [0.23 0.44]  adj4h 0.35
+n 2-4                      ev  4267 homes 137  first15min extra kW -0.067 (normal 0.34)  recovered 1h 0.15 2h 0.30 4h 0.45 [0.33 0.56]  adj4h 0.47
+n5-8                       ev  1670 homes 133  first15min extra kW -0.065 (normal 0.31)  recovered 1h 0.12 2h 0.25 4h 0.38 [0.32 0.46]  adj4h 0.41
+n9-24                      ev  1023 homes 126  first15min extra kW -0.074 (normal 0.32)  recovered 1h 0.06 2h 0.14 4h 0.24 [0.20 0.28]  adj4h 0.25
+summer                     ev  2903 homes 132  first15min extra kW -0.061 (normal 0.34)  recovered 1h 0.11 2h 0.23 4h 0.34 [0.27 0.42]  adj4h 0.36
+monsoon                    ev  1888 homes 126  first15min extra kW -0.080 (normal 0.34)  recovered 1h 0.10 2h 0.21 4h 0.37 [0.28 0.46]  adj4h 0.39
+winter                     ev  1253 homes 116  first15min extra kW -0.071 (normal 0.30)  recovered 1h 0.11 2h 0.22 4h 0.36 [0.25 0.51]  adj4h 0.37
+missing rows               ev   733 homes  79  first15min extra kW 0.066 (normal 0.34)  recovered 1h 0.16 2h 0.27 4h 0.36 [0.27 0.49]  adj4h 0.36
+zero rows                  ev  6204 homes 137  first15min extra kW -0.083 (normal 0.33)  recovered 1h 0.10 2h 0.22 4h 0.35 [0.27 0.42]  adj4h 0.37
+evening 17-22              ev  1952 homes 133  first15min extra kW -0.090 (normal 0.37)  recovered 1h 0.05 2h 0.16 4h 0.28 [0.20 0.35]  adj4h 0.29
+day 9-16                   ev  3393 homes 128  first15min extra kW -0.050 (normal 0.29)  recovered 1h 0.13 2h 0.24 4h 0.37 [0.29 0.44]  adj4h 0.38
+night                      ev  1056 homes 128  first15min extra kW -0.081 (normal 0.37)  recovered 1h 0.13 2h 0.27 4h 0.43 [0.31 0.55]  adj4h 0.46
+AC homes summer            ev   324 homes  24  first15min extra kW -0.059 (normal 0.32)  recovered 1h 0.10 2h 0.19 4h 0.20 [0.04 0.34]  adj4h 0.20

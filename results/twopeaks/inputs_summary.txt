@@ -1,0 +1,23 @@
+96 input sets
+AC enrolled in best mix: 62% ; heaters: 44% ; battery: 71%
+median shares when used: AC 0.38 heater 0.58 battery 100 kWh
+saving of best mix: median Rs 79550 (3.16% of cost), 90th pct 10.67%
+AC alone worth something: 76% ; heaters alone: 57% ; AC+heater better than the sum of the two alone: 45%
+AC chosen only when heaters are also available (AC alone worth < Rs 100 but in the mix): 3%
+interaction (both minus sum): median Rs 13, 5-95% [-2, 22222]; positive 45%, negative 2%
+share_ac  CapexAC -0.52*, CapexBat +0.33*, Ratchet +0.27*, PeakMult -0.26, wh_mult -0.25, Normal -0.24
+share_wh  wh_mult +0.50*, CapexWH -0.44*, CapexBat +0.33*, Ratchet -0.29*, AllHours -0.26*, DemandCharge +0.21
+E         CapexBat -0.66*, PeakMult +0.41*, DemandCharge +0.37*, PV_kWp +0.32*, Normal +0.19, EventsPerDay -0.19
+s_all     DemandCharge +0.54*, CapexBat -0.50*, PeakMult +0.39*, PV_kWp +0.24, CapCost +0.24, wh_mult +0.18
+       share_ac  share_wh      E     s_all
+allh                                      
+False      0.04      0.14  70.42  79550.33
+True       0.23      0.00  44.87  78883.96
+        share_ac  share_wh     E     s_all
+method                                    
+A           0.24       0.0  38.2  79550.33
+B           0.00       0.0  81.7  80110.06
+      share_ac  share_wh      E      s_all
+year                                      
+2018      0.12      0.12  65.44  106367.12
+2019      0.16      0.00  52.69   52665.53

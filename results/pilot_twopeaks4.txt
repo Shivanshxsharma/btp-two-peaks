@@ -1,0 +1,37 @@
+2018 none {'year': 107.6, 'plain': 1009.5, 'ratchet': 1033.5, 'day': '2018-01-11'}
+2018 ac {'year': 107.6, 'plain': 960.8, 'ratchet': 1024.7, 'day': '2018-01-11', 'days': 0, 'ac_kwh': 0.0, 'wh_kwh': 0.0, 'months': [], 'ac_days': 0, 'wh_days': 0}
+2018 wh {'year': 98.7, 'plain': 863.1, 'ratchet': 937.1, 'day': '2018-01-07', 'days': 5, 'ac_kwh': 0.0, 'wh_kwh': 6.8, 'months': [1, 2], 'ac_days': np.int64(0), 'wh_days': np.int64(5)}
+2018 both {'year': 98.7, 'plain': 814.2, 'ratchet': 916.7, 'day': '2018-01-07', 'days': 5, 'ac_kwh': 0.0, 'wh_kwh': 6.8, 'months': [1, 2], 'ac_days': np.int64(0), 'wh_days': np.int64(5)}
+   cut kW 0.0 | demand bill saving at Rs 250: plain 12181, with 75% yearly rule 2216
+   cut kW 8.9 | demand bill saving at Rs 250: plain 36602, with 75% yearly rule 24104
+   cut kW 8.9 | demand bill saving at Rs 250: plain 48831, with 75% yearly rule 29202
+2019 none {'year': 90.8, 'plain': 896.4, 'ratchet': 899.7, 'day': '2019-04-28'}
+2019 ac {'year': 82.7, 'plain': 841.5, 'ratchet': 843.6, 'day': '2019-10-24', 'days': 2, 'ac_kwh': 2.0, 'wh_kwh': 0.0, 'months': [4], 'ac_days': np.int64(1), 'wh_days': np.int64(0)}
+2019 wh {'year': 90.8, 'plain': 779.7, 'ratchet': 854.6, 'day': '2019-04-28', 'days': 0, 'ac_kwh': 0.0, 'wh_kwh': 0.0, 'months': [], 'ac_days': 0, 'wh_days': 0}
+2019 both {'year': 71.6, 'plain': 721.0, 'ratchet': 721.5, 'day': '2019-10-13', 'days': 22, 'ac_kwh': 29.0, 'wh_kwh': 13.3, 'months': [1, 2, 4, 5, 6, 7, 9, 10], 'ac_days': np.int64(8), 'wh_days': np.int64(14)}
+   cut kW 8.1 | demand bill saving at Rs 250: plain 13728, with 75% yearly rule 14026
+   cut kW 0.0 | demand bill saving at Rs 250: plain 29176, with 75% yearly rule 11286
+   cut kW 19.3 | demand bill saving at Rs 250: plain 43865, with 75% yearly rule 44571
+   EXAMPLE 2019-04-28 peak 90.8 at 22:00 -> 71.6 | AC cut 18.0 kWh, of which back later 3.9 | water heating moved 0.0 kWh
+      before [69, 70, 64, 62, 59, 57, 66, 59, 63, 53, 50, 47, 51, 42, 55, 54, 53, 56, 52, 59, 63, 68, 80, 75]
+      AC part [32, 37, 36, 34, 31, 27, 27, 23, 16, 10, 12, 5, 10, 2, 18, 21, 17, 18, 18, 17, 20, 23, 36, 37]
+      WH part [0, 0, 0, 0, 0, 16, 22, 20, 22, 15, 14, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      after [69, 70, 64, 62, 59, 57, 66, 59, 62, 53, 50, 47, 51, 42, 55, 54, 53, 56, 52, 59, 63, 66, 72, 72]
+        01:15 before 72 ac cut 0.9 heat out 0.0 heat in 0.0 after 72
+        08:00 before 75 ac cut 3.6 heat out -0.0 heat in 0.0 after 72
+        21:45 before 77 ac cut 5.7 heat out 0.0 heat in 0.0 after 72
+        22:00 before 91 ac cut 19.5 heat out 0.0 heat in 0.0 after 72
+        22:15 before 81 ac cut 10.3 heat out 0.0 heat in 0.0 after 72
+        22:30 before 73 ac cut 3.3 heat out 0.0 heat in 0.0 after 72
+        22:45 before 75 ac cut 4.8 heat out 0.0 heat in 0.0 after 72
+        23:00 before 75 ac cut 5.6 heat out 0.0 heat in 0.0 after 72
+        23:15 before 79 ac cut 9.3 heat out 0.0 heat in 0.0 after 72
+        23:30 before 76 ac cut 6.8 heat out 0.0 heat in 0.0 after 72
+        23:45 before 71 ac cut 2.2 heat out 0.0 heat in 0.0 after 72
+   EXAMPLE 2019-10-24 peak 82.7 at 08:15 -> 71.6 | AC cut 0.0 kWh, of which back later 0.0 | water heating moved 2.8 kWh
+      before [20, 17, 17, 15, 16, 21, 33, 35, 56, 34, 33, 39, 30, 24, 24, 21, 26, 30, 34, 30, 33, 35, 27, 22]
+      AC part [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      WH part [0, 0, 0, 0, 0, 4, 7, 6, 23, 8, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      after [20, 17, 17, 15, 16, 21, 33, 38, 54, 34, 33, 39, 30, 24, 24, 21, 26, 30, 34, 30, 33, 35, 27, 22]
+        07:15 before 30 ac cut 0.0 heat out 0.0 heat in 11.2 after 41
+        08:15 before 83 ac cut 0.0 heat out 11.2 heat in 0.0 after 72

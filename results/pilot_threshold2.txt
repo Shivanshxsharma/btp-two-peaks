@@ -1,0 +1,8 @@
+rebound 0.35 over 1 h: best share 0.20 -> peak 72.9 (none 79.8, all 119.3); worse than no DR from share 0.40
+rebound 0.35 over 2 h: best share 0.25 -> peak 70.3 (none 79.8, all 85.9); worse than no DR from share 0.75
+rebound 0.35 over 3 h: best share 0.25 -> peak 70.3 (none 79.8, all 85.3); worse than no DR from share 0.75
+rebound 0.35 over 4 h: best share 0.30 -> peak 69.0 (none 79.8, all 82.4); worse than no DR from share 0.95
+rebound 0.60 over 3 h: best share 0.20 -> peak 72.2 (none 79.8, all 100.4); worse than no DR from share 0.45
+rebound 0.20 over 3 h: best share 0.30 -> peak 68.4 (none 79.8, all 76.3)
+rebound 0.28 over 3 h: best share 0.30 -> peak 69.3 (none 79.8, all 81.1); worse than no DR from share 0.95
+rebound 0.42 over 3 h: best share 0.25 -> peak 70.6 (none 79.8, all 89.6); worse than no DR from share 0.65
