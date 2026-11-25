@@ -17,7 +17,7 @@ NSUT B.Tech project. Real smart-meter homes from Pune, a microgrid model, and tw
 ## Versions
 
 - `v1.0` (tag, branch `main`): the first complete Two peaks model and its three studies. Kept as it is.
-- `v2` (branch): improvements.
+- `v2` (branch): improved controller and planning, real device prices, a third winter (2020). Results in `reports/Two peaks results v2.md`.
 
 ## Data not stored here
 

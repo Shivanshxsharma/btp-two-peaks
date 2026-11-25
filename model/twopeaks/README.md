@@ -9,10 +9,14 @@ Real data: Prayas eMARC 15-minute meters, 44 Pune city homes, 2018 and 2019. Wea
 | `homes.py` | Reads the meters, estimates AC and water-heater use (two methods, A and B), builds a 150-home community |
 | `opt.py` | The optimisation. One month is one MILP with 15-minute steps. Also holds the tariffs |
 | `design.py` | Finds the best yearly mix by Benders decomposition on all CPU cores |
-| `control.py` | Runs the community without knowing the future (heater timers planned at midnight, AC turns at noon, from past days only) |
+| `control.py` | Version 2 controller, without knowing the future: 75% rule aware, own 20-day target, heater timers plus a 15-minute queue, ACs only when needed, hidden-peak guard |
+| `control_v1.py` | The version 1 controller, kept for comparison |
+| `check_control.py` | 12 checks of the controller, including that it never looks into the future |
 | `check.py` | 29 checks, including against brute force |
 | `run_design.py` | Study 1: best mix, two years, three communities, two estimation methods, three tariffs |
-| `run_unseen.py` | Study 2: choose the mix on half the homes in 2018, use it on the other half in 2019 |
+| `run_unseen.py` | Version 2 study: plan on half the homes in 2018 over three kinds of year, test the other half in 2019 (first and second year of DR) and winter 2020; runs version 1 on the same splits |
+| `run_unseen_v1.py` | The version 1 study |
+| `summary_unseen.py`, `figures_v2.py` | Version 2 summary and chart |
 | `run_inputs.py` | Study 3: 96 random input sets, which inputs change the best mix |
 | `figures.py` | Charts into `..\..\figures\twopeaks` |
 
@@ -34,7 +38,7 @@ Needs only Python, NumPy, SciPy (HiGHS solver inside), pandas and matplotlib. No
 
 ## Assumptions to replace with evidence
 
-AC controller Rs 3,000 (7 years), heater timer Rs 1,500 (5 years), battery Rs 15,000/kWh (10 years), 10% interest; AC event 1 hour, half of the AC use, once a day per home, Rs 6/kWh and Rs 2 per request; 35% of the cut comes back within 4 hours; heating moved 30 to 120 minutes earlier, 3% loss per hour, Rs 0.5/kWh; 80% of enrolled heating can move.
+Version 2: AC controller Rs 1,200, heater smart plug Rs 1,000 (5 years each; Indian shop prices, 2026). Version 1 used Rs 3,000 and Rs 1,500, battery Rs 15,000/kWh (10 years), 10% interest; AC event 1 hour, half of the AC use, once a day per home, Rs 6/kWh and Rs 2 per request; 35% of the cut comes back within 4 hours; heating moved 30 to 120 minutes earlier, 3% loss per hour, Rs 0.5/kWh; 80% of enrolled heating can move.
 
 ## Limits
 

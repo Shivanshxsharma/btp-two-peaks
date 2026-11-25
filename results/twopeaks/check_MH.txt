@@ -1,0 +1,30 @@
+PASS month 1: power balance every 15 min 
+PASS month 1: battery energy inside limits and consistent 
+PASS month 1: charge+discharge within 10 kW 
+PASS month 1: import never above billed peak 
+PASS month 1: whole-number AC starts 
+PASS month 1: heating moved <= enrolled movable heating 
+PASS month 1: heating moved at most 2 h earlier or 15 min later 
+PASS month 1: moved heating costs 3%/h extra 
+PASS month 1: whole-number schedule within 0.2% of the relaxed one 126671 vs 126671
+PASS month 1: more options never cost more 
+PASS month 1: slopes match small changes [   0.  -107.7 -207.8] vs [  -0.  -107.7 -207.4]
+PASS month 1: no DR gives the raw peak 63.72
+PASS month 4: power balance every 15 min 
+PASS month 4: battery energy inside limits and consistent 
+PASS month 4: charge+discharge within 10 kW 
+PASS month 4: import never above billed peak 
+PASS month 4: whole-number AC starts 
+PASS month 4: each AC home at most once a day 
+PASS month 4: AC cut never above half of AC use max overshoot 0.0000 kW
+PASS month 4: 35% of every cut comes back 
+PASS month 4: heating moved <= enrolled movable heating 
+PASS month 4: heating moved at most 2 h earlier or 15 min later 
+PASS month 4: moved heating costs 3%/h extra 
+PASS month 4: whole-number schedule within 0.2% of the relaxed one 210686 vs 210662
+PASS month 4: more options never cost more 
+PASS month 4: slopes match small changes [ -78.    -0.4 -121.4] vs [ -78.    -0.4 -121.4]
+PASS month 4: no DR gives the raw peak 65.28
+PASS Benders never worse than brute force on a grid Benders 1924301 (50, 65, 31.9) | grid 1924852 (40 AC, 60 heaters, 35 kWh) | 33s, 10 iterations
+PASS Benders gap closed gap 0.0009%
+29 of 29 checks pass
