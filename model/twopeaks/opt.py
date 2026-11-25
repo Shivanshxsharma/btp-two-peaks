@@ -35,7 +35,8 @@ P0 = dict(
     # battery
     CRate=.25, EtaC=.95, EtaD=.95, SoCmin=.1, SoCmax=.95,
     # yearly cost of each thing we can buy (ASSUMPTIONS): controller per AC home, timer per heater home, battery per kWh
-    CostAC=AN(3000, 7), CostWH=AN(1500, 5), CostBat=AN(15000, 10), MaxBat=200.0)
+    CostAC=AN(1200, 5), CostWH=AN(1000, 5), CostBat=AN(15000, 10), MaxBat=200.0,   # v2: Wi-Fi IR AC controller about Rs 1,000-1,300; 16A smart plug about Rs 900-1,000 (Indian shops, 2026)
+    Delay=1, Guard=False)                      # heaters may also wait up to Delay blocks; Guard = no import above the no-DR highest load, at any hour
 # Maharashtra (MSEDCL) HT VI Group Housing Society, FY 2025-26: demand Rs 440/kVA/month; energy 7.34 + wheeling 0.74 = Rs 8.08 (MERC Case 75 of 2025, p57); no evening surcharge for group housing,
 # solar-hours (9-17) rebate 15% Apr-Sep, 25% Oct-Mar; billing demand = higher of the month's maximum between 06:00 and 22:00 and 75% of the highest of the last 11 months (tariff schedule FY 2023-25, p40;
 # the 2025 schedule was not found, so this clause must be re-checked). Power factor taken as 1.
@@ -86,12 +87,13 @@ class Month:
         self.Mac = sp.csr_matrix((V, (I, J)), shape=(T, ns))
         self.st, self.cutE, self.ns = st, cutE, ns
         # --- heater columns (t, k blocks earlier)
-        th = [(t, k) for t in np.where(G > 1e-6)[0] for k in p['Ahead'] if t - k >= 0] if com['n_wh'] > 0 else []
+        steps = list(p['Ahead']) + [-k for k in range(1, p['Delay'] + 1)]
+        th = [(t, k) for t in np.where(G > 1e-6)[0] for k in steps if 0 <= t - k < T] if com['n_wh'] > 0 else []
         nx = len(th)
         tt = np.array([t for t, _ in th], int); kk = np.array([k for _, k in th], int)
         self.tt, self.kk, self.nx = tt, kk, nx
         jj = np.arange(nx)
-        self.Mwh = sp.csr_matrix((np.r_[-np.ones(nx), 1 + p['HeatLoss'] * kk * DT], (np.r_[tt, tt - kk].astype(int), np.r_[jj, jj].astype(int))), shape=(T, nx))
+        self.Mwh = sp.csr_matrix((np.r_[-np.ones(nx), 1 + p['HeatLoss'] * np.maximum(kk, 0) * DT], (np.r_[tt, tt - kk].astype(int), np.r_[jj, jj].astype(int))), shape=(T, nx))
         # --- columns: imp exp ch dis e | s | x | P B ub uc | n_ac n_wh E Yb Yc
         n = 5 * T + ns + nx + 4 + 5
         o = dict(imp=0, exp=T, ch=2 * T, dis=3 * T, e=4 * T, s=5 * T, x=5 * T + ns, P=5 * T + ns + nx)

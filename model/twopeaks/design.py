@@ -27,6 +27,9 @@ def get_com(spec):
         for part, n, mult in (('A', 'n_ac', spec.get('ac_mult', 1)), ('G', 'n_wh', spec.get('wh_mult', 1))):     # more / fewer such homes
             if mult != 1:
                 c['L'] = c['L'] + (mult - 1) * c[part]; c[part] = mult * c[part]; c[n] = int(round(mult * c[n]))
+        for part, sc in (('A', spec.get('a_scale', 1)), ('G', spec.get('g_scale', 1))):                              # the same homes using more / less (kinds of year)
+            if sc != 1:
+                c['L'] = c['L'] + (sc - 1) * c[part]; c[part] = sc * c[part]
         _com[k] = c
     return _com[k]
 
@@ -54,10 +57,14 @@ def benders(specs, p, pool, allow=('ac', 'wh', 'bat'), tol=3e-4, maxit=40, verbo
     """specs: list of communities (e.g. two years); the design minimises their AVERAGE yearly cost."""
     nac = min(get_com(s)['n_ac'] for s in specs); nwh = min(get_com(s)['n_wh'] for s in specs)
     ub = [nac if 'ac' in allow else 0, nwh if 'wh' in allow else 0, p['MaxBat'] if 'bat' in allow else 0]
+    top = [float(np.maximum(get_com(s)['L'] - p['PV_kWp'] * get_com(s)['pv'], 0).max()) for s in specs]        # highest load without DR
     S = len(specs); sub = [(s, m) for s in range(S) for m in range(1, 13)]; Y = 2 * S; nv = 3 + Y + len(sub)            # n_ac n_wh E | Yb, Yc per year | theta
     c = np.zeros(nv); c[:3] = p['CostAC'], p['CostWH'], p['CostBat']; c[3 + S:3 + Y] = p['CapCost'] / S; c[3 + Y:] = 1.0 / S
-    lo = np.zeros(nv); lo[3 + Y:] = -1e6; hi = np.full(nv, np.inf); hi[:3] = ub; hi[3:3 + Y] = 400; lo[3:3 + Y] = 10.0; integ = np.zeros(nv); integ[:2] = 1
-    rows, rhs = [], []; best = (np.inf, None); x = np.zeros(nv); x[:3] = np.array(ub) * np.array([.3, .3, .1]); x[:2] = np.floor(x[:2]); x[3:3 + Y] = 80.0 if p['CapCost'] else 400.0; x[3:3 + S] = 80.0; lb = -np.inf
+    lo = np.zeros(nv); lo[3 + Y:] = -1e6; hi = np.full(nv, np.inf); hi[:3] = ub; hi[3:3 + Y] = 400; lo[3:3 + Y] = 10.0;
+    if p['Guard']:
+        hi[3 + S:3 + Y] = top
+    integ = np.zeros(nv); integ[:2] = 1
+    rows, rhs = [], []; best = (np.inf, None); x = np.zeros(nv); x[:3] = np.array(ub) * np.array([.3, .3, .1]); x[:2] = np.floor(x[:2]); x[3:3 + Y] = 80.0 if p['CapCost'] else 400.0; x[3:3 + S] = 80.0; x[3:3 + Y] = np.minimum(x[3:3 + Y], hi[3:3 + Y]); lb = -np.inf
     for it in range(maxit):
         res = pool.map(work, [(specs[s], m, p, (x[0], x[1], x[2], x[3 + s], x[3 + S + s]), False) for s, m in sub], chunksize=1)
         tot = float(c[:3 + Y] @ x[:3 + Y] + sum(r[0] for r in res) / S)
@@ -73,7 +80,7 @@ def benders(specs, p, pool, allow=('ac', 'wh', 'bat'), tol=3e-4, maxit=40, verbo
 
 def yearly(spec, p, des, pool, integer=True, Yb=None, Yc=None):
     """Final schedule (whole-number events) for one year and its bill."""
-    Yb = des.get('Yb', [None])[0] if Yb is None else Yb; Yc = des.get('Yc', [400.0])[0] if (Yc is None and p['CapCost']) else (Yc or 400.0)
+    Yb = des.get('Yb', [None])[0] if Yb is None else Yb; Yc = des.get('Yc', [400.0])[0] if (Yc is None and (p['CapCost'] or p['Guard'])) else (Yc or 400.0)
     q = dict(p, Ratchet=0.0) if Yb is None else p                          # no yearly target known: every month is lowered as far as it pays
     Yb = 400.0 if Yb is None else Yb
     R = solve_year(spec, q, (des['n_ac'], des['n_wh'], des['E'], Yb, Yc), pool, integer=integer); rep = [r[2] for r in R]

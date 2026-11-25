@@ -23,7 +23,7 @@ def main(tariff=None):
             cut = -(M.Mac.minimum(0) @ s); t(f'month {m}: AC cut never above half of AC use', (cut - .5 * M.A * 30 / M.Nac * 1.0001 - 1e-6).max() <= .5 * M.A.max() * 1e-3 + 1e-3, 'max overshoot %.4f kW' % (cut - .5 * M.A * 30 / M.Nac).max())
             col = np.asarray(M.Mac.sum(0)).ravel(); neg = np.asarray(M.Mac.minimum(0).sum(0)).ravel(); mid = M.st < T - 24; t(f'month {m}: 35% of every cut comes back', np.abs(col[mid] / neg[mid] - .65).max() < 1e-6)
         mv = np.zeros(T); np.add.at(mv, M.tt, w); t(f'month {m}: heating moved <= enrolled movable heating', (mv - .8 * M.G * 60 / M.Nwh).max() < 1e-5)
-        t(f'month {m}: water always heated earlier, never later', M.kk.min() > 0); t(f'month {m}: moved heating costs 3%/h extra', abs((M.Mwh @ w).sum() - (w * .03 * M.kk * .25).sum()) < 1e-5)
+        t(f'month {m}: heating moved at most 2 h earlier or 15 min later', M.kk.min() >= -1 and M.kk.max() <= 8); t(f'month {m}: moved heating costs 3%/h extra', abs((M.Mwh @ w).sum() - (w * .03 * np.maximum(M.kk, 0) * .25).sum()) < 1e-5)
         f0 = M.solve(d)[0]; t(f'month {m}: whole-number schedule within 0.2% of the relaxed one', f0 - 1 <= f <= f0 * 1.002, '%.0f vs %.0f' % (f, f0))
         a, b = M.solve((0, 0, 0, 400, 400))[0], M.solve((30, 0, 0, 400, 400))[0]; t(f'month {m}: more options never cost more', b <= a + 1 and f0 <= b + 1)
         g = M.solve((10, 20, 20, 400, 400))[1]; h = 1.0; fd = [(M.solve((10 + h, 20, 20, 400, 400))[0] - M.solve((10 - h, 20, 20, 400, 400))[0]) / 2, (M.solve((10, 20 + h, 20, 400, 400))[0] - M.solve((10, 20 - h, 20, 400, 400))[0]) / 2, (M.solve((10, 20, 20 + h, 400, 400))[0] - M.solve((10, 20, 20 - h, 400, 400))[0]) / 2]
