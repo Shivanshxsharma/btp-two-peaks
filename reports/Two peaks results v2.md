@@ -16,7 +16,7 @@
 | Bill | 75% of this year's highest | 75% of the last 11 months, across years |
 | Test | 2019 | 2019, second year of DR; also the first year, and 1 Jan - 22 Mar 2020 |
 
-Checks: 29 of 29 for the optimisation (both tariffs) and 12 of 12 for the controller, including "does not look into the future".
+Checks: 29 of 29 for the optimisation (both tariffs) and 16 of 16 for the controller, including "does not look into the future" and the early-morning limit.
 
 ## Results: same 24 splits as version 1, Maharashtra tariff, real control
 
@@ -44,6 +44,23 @@ Saving a year after paying people and equipment, middle of 24 repeats:
 | Cut in yearly billed peak | 0.3 kW | 5.6 kW | **11.9 kW** (version 1 controller, same bill: 7.1) |
 
 The original version 1 study, with its simpler bill, gave 6.6 kW for both. Both together beat the sum of the two alone in 67% of splits (original version 1 study: 33%). In winter 2020 both together cut 13.7 kW. The hidden peak is mostly held: the real (all-hours) peak falls by 3.2 kW in the middle test, but it still rose in 6 of 24 tests (by 1.4 kW or less in five, by 11.8 kW in one). Much of the billed cut is load moved into unbilled hours.
+
+## Early-morning limit (added after version 2)
+
+Why the real peak rose: the water-heater timers piled heating into the last 15 minutes before 6 am (up to 63 kW in one block of split 12) on days with more hot water than forecast. AC rebound added at most about 1 kW (`python -m twopeaks.diag_peak 12`).
+
+The fix, `control.run(..., limit='floor')`: heating moved into unbilled hours may not lift the load above this month's billed target, when the timers are planned and in real time (a plug that would pass the limit does not heat early; that heat goes back to its normal time). The queue may no longer push heating past 10 pm. 16 of 16 controller checks pass. Same 24 splits, unseen homes, mix not re-chosen (`python -m twopeaks.run_limit`, `results/twopeaks/limit.json`):
+
+| Every home enrolled, middle of 24 | Billed peak cut | Real peak cut | Real peak rose in |
+|---|---|---|---|
+| 2019, no limit | 11.9 kW | 3.2 kW | 6 of 24 (largest 11.8 kW) |
+| 2019, limit | 11.9 kW | 4.8 kW | 2 of 24 (largest 0.4 kW) |
+| Winter 2020, no limit | 13.7 kW | 11.1 kW | 1 of 24 (18.4 kW) |
+| Winter 2020, limit | 13.7 kW | 13.7 kW | 0 of 24 |
+
+- Cost: with the version 2 mix the saving changes by -Rs 1,700 to +Rs 1,400 from split to split (middle -Rs 40); the middle saving over the 24 splits is Rs 16,500 instead of Rs 17,700. Everybody enrolled: middle -Rs 170.
+- A weaker limit ('old': not above the old highest load) is not enough: in split 12 the real peak still rose from 78.2 to 86.6 kW.
+- With the limit, the highest real load after DR is the natural summer-night AC peak around 11 pm in 20 of 24 splits. The bill does not count those hours, so DR is never asked to lower them.
 
 ## Honest limits
 

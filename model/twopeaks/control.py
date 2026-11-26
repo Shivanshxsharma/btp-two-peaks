@@ -46,8 +46,12 @@ def bill(P, p, prior=()):
     return np.array(B)
 
 
-def run(com, p, des, mode='rt', rho=.95, buffer=0.0, n_scen=20, prev=None, prior=(), days=range(365), guard=None, queue=True, ac_min=1.0):
-    """des: n_ac, n_wh, E. prior: billed highest of earlier months. Returns the result of the period (the months covered by days)."""
+def run(com, p, des, mode='rt', rho=.95, buffer=0.0, n_scen=20, prev=None, prior=(), days=range(365), guard=None, queue=True, ac_min=1.0, trace=False, limit=None):
+    """des: n_ac, n_wh, E. prior: billed highest of earlier months. trace=True also returns the 15-minute import of every day (out['imp']) and what moved it.
+    limit (early-morning limit, added after version 2): None = version 2 as published; 'old' = heating moved into unbilled hours may not lift the load there
+    above the old highest load; 'floor' = not above this month's billed target, both when the timers are planned and in real time.
+    In real time a smart plug that would pass the limit does not heat early: that heat goes back to its normal time.
+    Returns the result of the period (the months covered by days)."""
     X, off = join(prev, com)
     nac, nwh, E = min(des['n_ac'], com['n_ac']), min(des['n_wh'], com['n_wh']), des['E']; Nac, Nwh = max(com['n_ac'], 1), max(com['n_wh'], 1)
     net0 = X['L'] - p['PV_kWp'] * X['pv']; bm = opt.billed(p); K = len(p['Ahead']); cap_w = p['MovableWH'] * nwh / Nwh; pmax = p['CRate'] * E
@@ -57,7 +61,7 @@ def run(com, p, des, mode='rt', rho=.95, buffer=0.0, n_scen=20, prev=None, prior
     if guard is None:
         guard = float(net0[:off].max()) if off else float(np.percentile(net0[:365].max(1), 97))
     soc, carry, peak, month, used = .5 * E, np.zeros(H), 0.0, 0, 0.0
-    hist = list(prior); Pm, Am = {}, {}; en = exk = exr = calls = ckwh = wkwh = qkwh = 0.0; acd = whd = 0
+    hist = list(prior); Pm, Am, TR = {}, {}, {}; en = exk = exr = calls = ckwh = wkwh = qkwh = 0.0; acd = whd = 0
     active = mode != 'none' and (nac > 0 or nwh > 0 or E > 0)
     for d0 in days:
         d = d0 + off; m = int(X['month'][d])
@@ -83,28 +87,37 @@ def run(com, p, des, mode='rt', rho=.95, buffer=0.0, n_scen=20, prev=None, prior
                     r = np.zeros(nv); r[h * K:(h + 1) * K] = 1; rows.append(r[None]); ub.append([cap_w])
                 mG = np.mean(X['G'][S], 0); gh = np.array([mG[h * 4:h * 4 + 4].sum() * DT for h in hh])
                 c = np.r_[p['MoveCost'] * gh + p['Normal'] * p['HeatLoss'] * ah * DT * gh, np.full(ns * (1 + ng), p['DemandCharge'] / ns)]
-                r = linprog(c, A_ub=np.vstack(rows), b_ub=np.concatenate(ub), bounds=[(0, cap_w)] * (8 * K) + [(floor, None)] * ns + [(guard, None)] * (ns * ng), method='highs')
+                r = linprog(c, A_ub=np.vstack(rows), b_ub=np.concatenate(ub), bounds=[(0, cap_w)] * (8 * K) + [(floor, None)] * ns + [(floor if limit == 'floor' else guard, None)] * (ns * ng), method='highs')
                 if r.status == 0:
                     phi = r.x[:8 * K]
         # ---- the real day
         nd = min(d + 1, len(net0) - 1); a = np.r_[X['A'][d], X['A'][nd][:H - Q]] / Nac; G = X['G'][d]; eff = np.r_[carry, np.zeros(4)]
-        moved_h = np.array([phi[i * K:(i + 1) * K].sum() for i in range(8)])
+        moved_h = np.array([phi[i * K:(i + 1) * K].sum() for i in range(8)]); e_tim, e_ac, e_q, c_in, c_cap = np.zeros(H), np.zeros(H + 4), np.zeros(H + 4), carry[:Q].copy(), np.full(Q, np.nan)
         if phi.any():
-            eff[:H] += _heat(np.r_[G, np.zeros(H - Q)], p, H) @ phi
+            e_tim = _heat(np.r_[G, np.zeros(H - Q)], p, H) @ phi; eff[:H] += e_tim
             mv = float(sum(phi[j] * G[hh[j] * 4:hh[j] * 4 + 4].sum() * DT for j in range(8 * K))); wkwh += mv; whd += mv > .25
+        J = [(hh[j], int(ah[j]), 1 + p['HeatLoss'] * ah[j] * DT, phi[j]) for j in range(8 * K) if phi[j] > 1e-9] if limit else []
         pr = opt.price(p, m); imp, ex, hold, asked = np.zeros(Q), np.zeros(Q), max(floor, 1.0), 0.0
         for t in range(Q):
             if t == 48:
                 used = 0.0                                    # a new noon-to-noon day: homes may be asked again
             n, h, b = net0[d, t] + eff[t], t / 4, 0.0
+            if J and not bm[t]:                               # early-morning limit: plugs that would pass it do not heat early
+                cv = guard if limit == 'old' else hold; c_cap[t] = cv
+                if n > cv:
+                    parts = [(k, lf, s * G[t + k] * lf) for hr, k, lf, s in J if hr * 4 <= t + k < hr * 4 + 4]; tot = sum(v for _, _, v in parts)
+                    if tot > 1e-9:
+                        x = min(n - cv, tot); n -= x
+                        for k, lf, v in parts:
+                            u = v * x / tot; eff[t] -= u; eff[t + k] += u / lf; e_tim[t] -= u; e_tim[t + k] += u / lf; wkwh -= u / lf * DT
             if active and bm[t] and n > hold:
-                if queue and nwh and G[t] > 0:                # the heater queue: wait at most one block
+                if queue and nwh and G[t] > 0 and (limit is None or (t + 1 < Q and bm[t + 1])):   # the heater queue: wait at most one block
                     free = max(0.0, cap_w - (moved_h[t // 4 - 4] if 16 <= t < 48 else 0.0)) * G[t]; q = min(RT * free, n - hold)
                     if q > 1e-6:
-                        eff[t] -= q; eff[t + 1] += q; n -= q; qkwh += q * DT
+                        eff[t] -= q; eff[t + 1] += q; n -= q; qkwh += q * DT; e_q[t] -= q; e_q[t + 1] += q
                 if nac and used < nac and n > hold + ac_min and a[t] > .02:
                     go = min(nac - used, np.ceil((n - hold) / (RT * f * a[t]))); c = f * a[t:t + D] * go; c[0] *= RT
-                    eff[t:t + D] -= c; e = min(H, t + D + R); eff[t + D:e] += c.sum() * w[:e - t - D]
+                    eff[t:t + D] -= c; e = min(H, t + D + R); eff[t + D:e] += c.sum() * w[:e - t - D]; e_ac[t:t + D] -= c; e_ac[t + D:e] += c.sum() * w[:e - t - D]
                     used += go; asked += go; ckwh += c.sum() * DT; n -= c[0]
             if E > 0:
                 lo, hi = p['SoCmin'] * E, p['SoCmax'] * E
@@ -117,6 +130,9 @@ def run(com, p, des, mode='rt', rho=.95, buffer=0.0, n_scen=20, prev=None, prior
             imp[t], ex[t] = max(n - b, 0), max(b - n, 0)
             if bm[t]:
                 hold = max(hold, imp[t])
+        if trace:
+            for k, v in (('imp', imp), ('timer', e_tim[:Q]), ('ac', e_ac[:Q]), ('queue', e_q[:Q]), ('carry_in', c_in), ('cap', c_cap)):
+                TR.setdefault(k, []).append(np.array(v[:Q]))
         carry = np.r_[eff[Q:H], np.zeros(Q)]; calls += asked; acd += asked > 0; peak = max(peak, imp[bm].max())
         Pm[m] = max(Pm[m], imp[bm].max()); Am[m] = max(Am[m], imp.max())
         en += float((imp * pr).sum() * DT); exk += ex.sum() * DT; exr += ex.sum() * DT * p['FeedIn']
@@ -125,4 +141,6 @@ def run(com, p, des, mode='rt', rho=.95, buffer=0.0, n_scen=20, prev=None, prior
                ac_kwh=float(ckwh), ac_calls=float(calls), ac_days=int(acd), wh_kwh=float(wkwh), wh_days=int(whd), queue_kwh=float(qkwh), demand=float(B.sum() * p['DemandCharge']),
                dr_paid=float(calls * p['CallCost'] + ckwh * p['Incentive'] + (wkwh + qkwh) * p['MoveCost']), equipment=float((p['CostAC'] * nac + p['CostWH'] * nwh + p['CostBat'] * E) * part))
     out['bill'] = en - exr + out['demand']; out['total'] = out['bill'] + out['dr_paid'] + out['equipment']
+    if trace:
+        out.update({k: np.array(v) for k, v in TR.items()})
     return out

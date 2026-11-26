@@ -1,0 +1,39 @@
+1 of 24, 34 s {'both_none_real19': 3.4, 'both_floor_real19': 3.4, 'v2_none_net19': -26315.5, 'v2_floor_net19': -26301.7}
+2 of 24, 42 s {'both_none_real19': 3.7, 'both_floor_real19': 3.7, 'v2_none_net19': 802.2, 'v2_floor_net19': 799.3}
+3 of 24, 43 s {'both_none_real19': 8.3, 'both_floor_real19': 8.3, 'v2_none_net19': -9177.0, 'v2_floor_net19': -9179.8}
+4 of 24, 45 s {'both_none_real19': 1.4, 'both_floor_real19': 1.4, 'v2_none_net19': 16221.5, 'v2_floor_net19': 16129.7}
+5 of 24, 47 s {'both_none_real19': 0.0, 'both_floor_real19': 0.0, 'v2_none_net19': -9642.9, 'v2_floor_net19': -9635.8}
+6 of 24, 49 s {'both_none_real19': 0.5, 'both_floor_real19': 6.6, 'v2_none_net19': 18064.3, 'v2_floor_net19': 17602.2}
+7 of 24, 70 s {'both_none_real19': 18.3, 'both_floor_real19': 18.6, 'v2_none_net19': -4282.6, 'v2_floor_net19': -4334.1}
+8 of 24, 84 s {'both_none_real19': 0.1, 'both_floor_real19': 8.5, 'v2_none_net19': 17795.4, 'v2_floor_net19': 16861.7}
+9 of 24, 85 s {'both_none_real19': 1.5, 'both_floor_real19': 1.5, 'v2_none_net19': 16128.6, 'v2_floor_net19': 16052.0}
+10 of 24, 86 s {'both_none_real19': -0.5, 'both_floor_real19': 4.5, 'v2_none_net19': 28476.0, 'v2_floor_net19': 27693.1}
+11 of 24, 87 s {'both_none_real19': 25.2, 'both_floor_real19': 27.4, 'v2_none_net19': 62000.0, 'v2_floor_net19': 62001.0}
+12 of 24, 94 s {'both_none_real19': 3.4, 'both_floor_real19': 3.4, 'v2_none_net19': 32283.4, 'v2_floor_net19': 33160.0}
+13 of 24, 115 s {'both_none_real19': -11.8, 'both_floor_real19': 0.0, 'v2_none_net19': 25655.7, 'v2_floor_net19': 25232.0}
+14 of 24, 118 s {'both_none_real19': 7.5, 'both_floor_real19': 7.5, 'v2_none_net19': -6460.0, 'v2_floor_net19': -6466.1}
+15 of 24, 124 s {'both_none_real19': 3.5, 'both_floor_real19': 5.0, 'v2_none_net19': 12848.1, 'v2_floor_net19': 12842.7}
+16 of 24, 127 s {'both_none_real19': -0.2, 'both_floor_real19': 0.0, 'v2_none_net19': 35399.2, 'v2_floor_net19': 36765.3}
+17 of 24, 129 s {'both_none_real19': -0.2, 'both_floor_real19': -0.2, 'v2_none_net19': 4560.8, 'v2_floor_net19': 2834.2}
+18 of 24, 133 s {'both_none_real19': 9.5, 'both_floor_real19': 10.9, 'v2_none_net19': -6260.0, 'v2_floor_net19': -6549.7}
+19 of 24, 156 s {'both_none_real19': 11.4, 'both_floor_real19': 11.4, 'v2_none_net19': 23648.3, 'v2_floor_net19': 23621.2}
+20 of 24, 166 s {'both_none_real19': -1.4, 'both_floor_real19': 7.3, 'v2_none_net19': 33014.5, 'v2_floor_net19': 32450.5}
+21 of 24, 166 s {'both_none_real19': 9.8, 'both_floor_real19': 16.0, 'v2_none_net19': 36126.9, 'v2_floor_net19': 36042.9}
+22 of 24, 167 s {'both_none_real19': 26.0, 'both_floor_real19': 31.0, 'v2_none_net19': 58540.0, 'v2_floor_net19': 58535.6}
+23 of 24, 171 s {'both_none_real19': 3.1, 'both_floor_real19': 3.1, 'v2_none_net19': 41565.1, 'v2_floor_net19': 42060.4}
+24 of 24, 174 s {'both_none_real19': -0.4, 'both_floor_real19': -0.4, 'v2_none_net19': 17682.1, 'v2_floor_net19': 16097.8}
+24 repeats. Without the limit the numbers repeat unseen_v2.json (largest difference 0.000)
+--- version 2 mix
+  2019 limit none   saving    17739  billed cut   5.4  real cut   2.3  real peak rose in  1 of 24 (by more than 1 kW in 1, largest 1.1)
+  2019 limit floor  saving    16496  billed cut   5.4  real cut   2.3  real peak rose in  0 of 24 (by more than 1 kW in 0, largest 0.0)
+     cost of the limit: median -39, range -1727 to 1366
+  winter 2020 limit none   saving     4784  billed cut  11.1  real cut   8.7  real peak rose in  0 of 24 (by more than 1 kW in 0, largest 0.0)
+  winter 2020 limit floor  saving     4763  billed cut  11.1  real cut  11.1  real peak rose in  0 of 24 (by more than 1 kW in 0, largest 0.0)
+     cost of the limit: median 0, range -2926 to 0
+--- everybody enrolled
+  2019 limit none   saving    14811  billed cut  11.9  real cut   3.2  real peak rose in  6 of 24 (by more than 1 kW in 2, largest 11.8)
+  2019 limit floor  saving    14593  billed cut  11.9  real cut   4.8  real peak rose in  2 of 24 (by more than 1 kW in 0, largest 0.4)
+     cost of the limit: median -174, range -3070 to 1093
+  winter 2020 limit none   saving     4629  billed cut  13.7  real cut  11.1  real peak rose in  1 of 24 (by more than 1 kW in 1, largest 18.4)
+  winter 2020 limit floor  saving     4523  billed cut  13.7  real cut  13.7  real peak rose in  0 of 24 (by more than 1 kW in 0, largest 0.0)
+     cost of the limit: median -1, range -1843 to 88

@@ -21,10 +21,17 @@ def main():
     s = control.run(b, p, dict(n_ac=40, n_wh=80, E=0.0), prev=a, prior=b8['P']); t('DR never raises the yearly billed peak here', s['billed_peak'] <= r['billed_peak'] + .5, '%.1f -> %.1f' % (r['billed_peak'], s['billed_peak']))
     t('DR does not create a bigger hidden peak', s['year_peak'] <= r['year_peak'] + 1.0, '%.1f -> %.1f' % (r['year_peak'], s['year_peak']))
     t('each AC home is asked at most once a day', s['ac_calls'] <= 40 * max(s['ac_days'], 1))
+    # the early-morning limit (added after version 2)
+    s2 = control.run(b, p, dict(n_ac=40, n_wh=80, E=0.0), prev=a, prior=b8['P'], limit='floor', trace=True); m = (s2['timer'] > 1e-6) & ~bm[None] & ~np.isnan(s2['cap'])
+    t('limit: early heating never lifts an unbilled block above the limit', m.sum() > 0 and np.all(s2['imp'][m] <= s2['cap'][m] + 1e-6), '%d blocks with early heating checked' % m.sum())
+    t('limit: the real peak is no higher than without DR (+1 kW)', s2['year_peak'] <= r['year_peak'] + 1.0, '%.1f -> %.1f (no limit %.1f)' % (r['year_peak'], s2['year_peak'], s['year_peak']))
+    v, x = e(dict(n_ac=0, n_wh=80, E=0.0), limit='floor'); t('limit: heaters still lose nothing, only up to 6% extra loss', -1e-3 <= v - base <= .061 * x['wh_kwh'] + .5, '%.1f kWh extra for %.0f moved' % (v - base, x['wh_kwh']))
     P = [50, 40, 100, 30]; t('75% rule looks back over 11 months', np.allclose(control.bill(P, p, [60]), [50, 45, 100, 75])); t('a peak 12 months ago is forgotten', np.allclose(control.bill([10], p, [100] + [20] * 11), [15]))
     # no peeking: changing the future must not change the past
     c = {k: (w.copy() if isinstance(w, np.ndarray) else w) for k, w in b.items()}; c['L'][200:] *= 1.7; c['G'][200:] *= 1.7; c['A'][200:] *= 1.7
-    u, w = (control.run(k, p, dict(n_ac=40, n_wh=80, E=0.0), prev=a, prior=b8['P'], days=range(199)) for k in (b, c)); t('the controller does not look into the future', u['P'] == w['P'] and abs(u['bill'] - w['bill']) < 1e-9)
+    for lim in (None, 'floor'):
+        u, w = (control.run(k, p, dict(n_ac=40, n_wh=80, E=0.0), prev=a, prior=b8['P'], days=range(199), limit=lim) for k in (b, c))
+        t('the controller does not look into the future' + (' (with the limit)' if lim else ''), u['P'] == w['P'] and abs(u['bill'] - w['bill']) < 1e-9)
     print('%d of %d checks pass' % (sum(ok), len(ok)))
 
 

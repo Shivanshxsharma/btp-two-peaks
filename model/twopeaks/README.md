@@ -9,9 +9,11 @@ Real data: Prayas eMARC 15-minute meters, 44 Pune city homes, 2018 and 2019. Wea
 | `homes.py` | Reads the meters, estimates AC and water-heater use (two methods, A and B), builds a 150-home community |
 | `opt.py` | The optimisation. One month is one MILP with 15-minute steps. Also holds the tariffs |
 | `design.py` | Finds the best yearly mix by Benders decomposition on all CPU cores |
-| `control.py` | Version 2 controller, without knowing the future: 75% rule aware, own 20-day target, heater timers plus a 15-minute queue, ACs only when needed, hidden-peak guard |
+| `control.py` | Version 2 controller, without knowing the future: 75% rule aware, own 20-day target, heater timers plus a 15-minute queue, ACs only when needed, hidden-peak guard. Option `limit='floor'`: heating moved before 6 am may not lift the load above this month's billed target |
 | `control_v1.py` | The version 1 controller, kept for comparison |
-| `check_control.py` | 12 checks of the controller, including that it never looks into the future |
+| `check_control.py` | 16 checks of the controller, including that it never looks into the future and that the limit holds |
+| `run_limit.py` | The early-morning limit on the same 24 unseen-home tests, with and without it |
+| `diag_peak.py` | Shows when and why DR raised the real (all-hours) peak in one test |
 | `check.py` | 29 checks, including against brute force |
 | `run_design.py` | Study 1: best mix, two years, three communities, two estimation methods, three tariffs |
 | `run_unseen.py` | Version 2 study: plan on half the homes in 2018 over three kinds of year, test the other half in 2019 (first and second year of DR) and winter 2020; runs version 1 on the same splits |
@@ -24,6 +26,7 @@ Real data: Prayas eMARC 15-minute meters, 44 Pune city homes, 2018 and 2019. Wea
 python -m twopeaks.check        # about 3 minutes (add MH for the Maharashtra tariff, about 9 minutes)
 python -m twopeaks.run_design   # about 16 minutes
 python -m twopeaks.run_unseen   # about 30 minutes
+python -m twopeaks.run_limit    # about 5 minutes, needs run_unseen first
 python -m twopeaks.run_inputs   # about 45 minutes
 python -m twopeaks.figures
 ```
