@@ -43,7 +43,7 @@ Saving a year after paying people and equipment, middle of 24 repeats:
 |---|---|---|---|
 | Cut in yearly billed peak | 0.3 kW | 5.6 kW | **11.9 kW** (version 1 controller, same bill: 7.1) |
 
-The original version 1 study, with its simpler bill, gave 6.6 kW for both. Both together beat the sum of the two alone in 67% of splits (original version 1 study: 33%). In winter 2020 both together cut 13.7 kW. The hidden peak is held: the real peak no longer rises.
+The original version 1 study, with its simpler bill, gave 6.6 kW for both. Both together beat the sum of the two alone in 67% of splits (original version 1 study: 33%). In winter 2020 both together cut 13.7 kW. The hidden peak is mostly held: the real (all-hours) peak falls by 3.2 kW in the middle test, but it still rose in 6 of 24 tests (by 1.4 kW or less in five, by 11.8 kW in one). Much of the billed cut is load moved into unbilled hours.
 
 ## Honest limits
 
