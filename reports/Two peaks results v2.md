@@ -41,9 +41,9 @@ Saving a year after paying people and equipment, middle of 24 repeats:
 
 | | AC only | Water heater only | Both |
 |---|---|---|---|
-| Cut in yearly billed peak | 0.3 kW | 5.6 kW | **11.9 kW** (version 1: 6.6) |
+| Cut in yearly billed peak | 0.3 kW | 5.6 kW | **11.9 kW** (version 1 controller, same bill: 7.1) |
 
-Both together beat the sum of the two alone in 67% of splits (version 1: 33%). In winter 2020 both together cut 13.7 kW. The hidden peak is held: the real peak no longer rises.
+The original version 1 study, with its simpler bill, gave 6.6 kW for both. Both together beat the sum of the two alone in 67% of splits (original version 1 study: 33%). In winter 2020 both together cut 13.7 kW. The hidden peak is held: the real peak no longer rises.
 
 ## Honest limits
 
