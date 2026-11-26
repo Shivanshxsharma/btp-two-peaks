@@ -22,14 +22,18 @@ Checks: 29 of 29 for the optimisation (both tariffs) and 16 of 16 for the contro
 
 Saving a year after paying people and equipment, middle of 24 repeats:
 
-| | Version 1 | Version 2 | Version 2 above zero |
-|---|---|---|---|
-| Promised when planning | Rs 87,400 | Rs 39,300 | |
-| Same homes, next year | Rs 7,200 | **Rs 25,500** (95% range of the middle: 13,400 to 39,500) | 92% |
-| Unseen homes, next year | -Rs 2,000 | **Rs 17,700** (4,600 to 28,500) | 75% |
-| Unseen homes, first year of DR | -Rs 4,600 | Rs 11,400 | 71% |
-| Unseen homes, winter 2020 only | | Rs 4,800 | 75% |
-| Best possible on unseen homes (hindsight) | | Rs 26,400 | |
+The last two columns are the full study run again with the early-morning limit of the section below (mix chosen again under the limit): `python -m twopeaks.run_unseen 24 floor`, results in `unseen_v2_floor.json` and `unseen_v2_floor_summary.txt`, chart `figures/twopeaks/fig5_unseen_v2_floor.png`. Brackets: 95% range of the middle.
+
+| | Version 1 | Version 2 | Version 2 with the limit | Above zero, with the limit |
+|---|---|---|---|---|
+| Promised when planning | Rs 87,400 | Rs 39,300 | Rs 38,700 | |
+| Same homes, next year | Rs 7,200 | Rs 25,500 (13,400 to 39,500) | **Rs 25,300** (13,400 to 39,300) | 92% |
+| Unseen homes, next year | -Rs 2,000 | Rs 17,700 (4,600 to 28,500) | **Rs 16,500** (2,800 to 30,200) | 75% |
+| Unseen homes, first year of DR | -Rs 4,600 | Rs 11,400 | Rs 11,500 | 71% |
+| Unseen homes, winter 2020 only | | Rs 4,800 | Rs 4,800 | 75% |
+| Best possible on unseen homes (hindsight) | | Rs 26,400 | Rs 26,700 | |
+
+With the limit: people are paid Rs 2,100 a year, version 1's mix run by the new controller makes Rs 14,400 on unseen homes, and the mix enrols 60% of heater homes. The real peak of the chosen mix never rises on unseen homes (it rose in 1 of 24 without the limit).
 
 - Version 2 did better than version 1 in **24 of 24** splits on the same homes and **22 of 24** on unseen homes.
 - Promise against delivery on the same homes improved from **12 times** too high to **1.5 times**.
@@ -43,7 +47,7 @@ Saving a year after paying people and equipment, middle of 24 repeats:
 |---|---|---|---|
 | Cut in yearly billed peak | 0.3 kW | 5.6 kW | **11.9 kW** (version 1 controller, same bill: 7.1) |
 
-The original version 1 study, with its simpler bill, gave 6.6 kW for both. Both together beat the sum of the two alone in 67% of splits (original version 1 study: 33%). In winter 2020 both together cut 13.7 kW. The hidden peak is mostly held: the real (all-hours) peak falls by 3.2 kW in the middle test, but it still rose in 6 of 24 tests (by 1.4 kW or less in five, by 11.8 kW in one). Much of the billed cut is load moved into unbilled hours.
+With the limit the three cuts are the same (0.3, 5.6, 11.9 kW), and both beat the sum in 71% of splits. The original version 1 study, with its simpler bill, gave 6.6 kW for both. Both together beat the sum of the two alone in 67% of splits (original version 1 study: 33%). In winter 2020 both together cut 13.7 kW. The hidden peak is mostly held: the real (all-hours) peak falls by 3.2 kW in the middle test, but it still rose in 6 of 24 tests (by 1.4 kW or less in five, by 11.8 kW in one). Much of the billed cut is load moved into unbilled hours.
 
 ## Early-morning limit (added after version 2)
 

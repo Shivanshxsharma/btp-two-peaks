@@ -1,11 +1,14 @@
 """Version 2 against version 1 on the same 24 splits. Run: python -m twopeaks.summary_unseen"""
-import json, os
+import json, os, sys
 import numpy as np, pandas as pd
 from . import homes
 
 
+NAME = sys.argv[1] if len(sys.argv) > 1 else 'unseen_v2'                        # e.g. unseen_v2_floor
+
+
 def main():
-    U = pd.DataFrame(json.load(open(os.path.join(homes.RES, 'unseen_v2.json')))); n = len(U); rng = np.random.default_rng(0)
+    U = pd.DataFrame(json.load(open(os.path.join(homes.RES, NAME + '.json')))); n = len(U); rng = np.random.default_rng(0)
     def q(c):
         v = U[c].values; b = [np.median(rng.choice(v, n)) for _ in range(2000)]
         return '%9.1f  middle 90%% [%9.1f, %9.1f]  95%% CI of the median [%9.1f, %9.1f]  above zero %3.0f%%' % (np.median(v), np.percentile(v, 5), np.percentile(v, 95), *np.percentile(b, [2.5, 97.5]), 100 * (v > 0).mean())
