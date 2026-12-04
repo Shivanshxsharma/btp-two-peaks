@@ -1,0 +1,96 @@
+gsa_dr retry 0 HTTP Error 429: 
+done gsa_dr 6
+done gsa_micro 13
+sens_dr_micro retry 0 HTTP Error 429: 
+done sens_dr_micro 60
+surrogate_dr retry 0 HTTP Error 429: 
+surrogate_dr retry 1 HTTP Error 429: 
+surrogate_dr retry 2 HTTP Error 429: 
+surrogate_dr retry 3 HTTP Error 429: 
+done surrogate_dr 87
+done bo_dr 55
+scen_disc_energy retry 0 HTTP Error 429: 
+scen_disc_energy retry 1 HTTP Error 429: 
+scen_disc_energy retry 2 HTTP Error 429: 
+scen_disc_energy retry 3 HTTP Error 429: 
+scen_disc_energy retry 4 HTTP Error 429: 
+done scen_disc_energy 52
+done scen_disc_dr 12
+shap_dr retry 0 HTTP Error 429: 
+done shap_dr 637
+shap_micro retry 0 HTTP Error 429: 
+done shap_micro 27
+program_design retry 0 HTTP Error 429: 
+program_design retry 1 HTTP Error 429: 
+done program_design 151
+incentive_opt retry 0 HTTP Error 429: 
+done incentive_opt 24
+done tou_window 41
+done voi_dr 10
+voi_energy retry 0 HTTP Error 429: 
+done voi_energy 15
+participation retry 0 HTTP Error 429: 
+participation retry 1 HTTP Error 429: 
+participation retry 2 HTTP Error 429: 
+participation retry 3 HTTP Error 429: 
+done participation 2
+done rebound_sens 11
+ml_dr_micro retry 0 HTTP Error 429: 
+done ml_dr_micro 165
+exploratory retry 0 HTTP Error 429: 
+exploratory retry 1 HTTP Error 429: 
+exploratory retry 2 HTTP Error 429: 
+exploratory retry 3 HTTP Error 429: 
+exploratory retry 4 HTTP Error 429: 
+done exploratory 43
+done india_sens 13
+potential_uq retry 0 HTTP Error 429: 
+potential_uq retry 1 HTTP Error 429: 
+potential_uq retry 2 HTTP Error 429: 
+potential_uq retry 3 HTTP Error 429: 
+done potential_uq 127
+done inverse_dr 18
+tariff_bo retry 0 HTTP Error 429: 
+tariff_bo retry 1 HTTP Error 429: 
+done tariff_bo 91
+feasible retry 0 HTTP Error 429: 
+feasible retry 1 HTTP Error 429: 
+done feasible 10
+done robust_design 14
+interaction retry 0 HTTP Error 429: 
+interaction retry 1 HTTP Error 429: 
+interaction retry 2 HTTP Error 429: 
+done interaction 3
+uq_micro retry 0 HTTP Error 429: 
+done uq_micro 1
+done oat_critique 124
+## gsa_dr 6
+   2023 20 Global sensitivity analysis of fan coil air conditioning demand response—a case study of medium-sized office b | 10.1016/j.applthermaleng.2023.120721
+   2010 7 Global sensitivity analysis for the short-term prediction of system variables | 10.1109/PES.2010.5588174
+   2025 1 A Thermal Mass-Centric Framework for Evaluating Short-Term Demand Response Performance in Buildings | 10.1109/CIEEC64805.2025.11116744
+   2026 0 Designing Data Centers for Demand Response Through a Construction-Phase Readiness Index | 10.3390/buildings16142884
+   2026 0 Distributed PV Hosting Capacity Enhancement Under Extreme High-Temperature Conditions Using an Improved Multi- | 10.3390/electricity7030103
+   2026 0 Short-Term Electrical Load Forecasting Based on IMBKA-BiGRU-Attention Model | 10.3390/en19153535
+## gsa_micro 13
+   2020 53 Probabilistic power flow analysis of microgrid with renewable energy | 10.1016/J.IJEPES.2019.105393
+   2019 38 Maximum Loadability of Islanded Microgrids With Renewable Energy Generation | 10.1109/TSG.2018.2848958
+   2020 38 Quantitative Evaluations of Uncertainties in Multivariate Operations of Microgrids | 10.1109/TSG.2020.2971689
+   2018 31 Evaluating Influence of Variable Renewable Energy Generation on Islanded Microgrid Power Flow | 10.1109/ACCESS.2018.2881189
+   2020 23 Density-based Global Sensitivity Analysis of
+Islanded Microgrid Loadability Considering
+Distributed Energy Res | 10.35833/mpce.2018.000580
+   2025 20 Design and Global Sensitivity Analysis of a Power-to-Hydrogen-to-Power-Based Multi-Energy Microgrid Under Unce | 10.1109/TIA.2024.3510214
+   2021 20 EVs Charging Power Control Participating in Supplementary Frequency Stabilization for Microgrids: Uncertainty  | 10.1109/ACCESS.2021.3102312
+   2020 14 Accounting for techno-economic parameters uncertainties for robust design of remote microgrid | 10.1016/j.ijepes.2019.105531
+## sens_dr_micro 60
+   2017 355 Optimal dispatch for a microgrid incorporating renewables and demand response | 10.1016/J.RENENE.2016.08.026
+   2014 264 Residential Microgrid Scheduling Based on Smart Meters Data and Temperature Dependent Thermal Load Modeling | 10.1109/TSG.2013.2261829
+   2016 124 Model predictive control-based operation management for a residential microgrid with considering forecast unce | 10.1049/IET-GTD.2015.1127
+   2021 122 Traceback (most recent call last):
+  File "D:\btp-dr-research\research_notes\search4\s2.py", line 53, in <module>
+    for w in v['w'][:8]: print('  ', w['y'], w['c'], (w['t'] or '')[:110], '|', w['doi'] or ('arXiv:' + w['arxiv'] if w['arxiv'] else ''))
+                         ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u03b5' in position 100: character maps to <undefined>

@@ -1,0 +1,106 @@
+done gsa_dr 21
+done gsa_micro 20
+done surrogate_dr 160
+done bo_dr 33
+done scen_disc 161
+done scen_disc_dr 15
+done shap_dr 93
+done shap_micro 22
+done uq_micro 2
+done program_design 24
+done incentive_opt 8
+done tou_window 143
+done voi_dr 7
+done voi_micro 10
+done participation_sens 20
+done rebound_param 14
+done ml_dr_micro 305
+done exploratory 74
+done interaction 6
+done india_sens 4
+done potential_uq 75
+done active_learning 171
+done inverse_dr 23
+done tariff_surrogate 34
+done feasible_region 81
+done robust_design_dr 1
+done combo_gsa_prim 0
+done combo_gsa_voi 0
+done combo_res_micro_gsa 0
+done combo_forecast_charge 1
+## gsa_dr 21
+   2022 44 Optimal plan for energy conservation and CO2 emissions reduction of public buildings considering users' behavi | 10.1016/j.energy.2022.125037
+   2023 21 Global sensitivity analysis of fan coil air conditioning demand response—A case study of medium-sized office b | 10.1016/j.applthermaleng.2023.120721
+   2010 12 Global sensitivity analysis for the short-term prediction of system variables | 10.1109/pes.2010.5588174
+   2026 6 Modelling South Africa’s carbon-peak trajectories through a Decoupling–Markov Chain–Monte Carlo (D-MCMC) energ | 10.1016/j.rineng.2026.108979
+   2025 6 A novel electro-thermal-storage system for multi-energy supply and peak shaving in off-grid areas: A theoretic | 10.1016/j.energy.2025.138392
+   2025 6 Enterprise-friendly demand response optimization in modern grid | 10.1016/j.energy.2025.137010
+   2026 5 Understanding energy flexibility in buildings: A sensitivity analysis of building characteristics and thermal  | 10.1016/j.enbuild.2026.117434
+   2026 2 Grid-interactive characteristics of passive thermal storage in buildings and the key influential factors – An  | 10.1016/j.energy.2026.140828
+## gsa_micro 20
+   2019 57 Probabilistic power flow analysis of microgrid with renewable energy | 10.1016/j.ijepes.2019.105393
+   2018 53 Maximum Loadability of Islanded Microgrids With Renewable Energy Generation | 10.1109/tsg.2018.2848958
+   2020 43 Quantitative Evaluations of Uncertainties in Multivariate Operations of Microgrids | 10.1109/tsg.2020.2971689
+   2018 32 Evaluating Influence of Variable Renewable Energy Generation on Islanded Microgrid Power Flow | 10.1109/access.2018.2881189
+   2024 28 Design and Global Sensitivity Analysis of a Power-to-Hydrogen-to-Power-Based Multi-Energy Microgrid Under Unce | 10.1109/tia.2024.3510214
+   2020 26 Density-based Global Sensitivity Analysis of Islanded Microgrid Loadability Considering Distributed Energy Res | 10.35833/mpce.2018.000580
+   2021 25 EVs Charging Power Control Participating in Supplementary Frequency Stabilization for Microgrids: Uncertainty  | 10.1109/access.2021.3102312
+   2019 24 Accounting for techno-economic parameters uncertainties for robust design of remote microgrid | 10.1016/j.ijepes.2019.105531
+## surrogate_dr 160
+   2016 434 Sizing and Analysis of Renewable Energy and Battery Systems in Residential Microgrids | 10.1109/tsg.2016.2519541
+   2011 231 Optimal decentralized charging control algorithm for electrified vehicles connected to smart grid | 10.1016/j.jpowsour.2011.06.093
+   2019 218 Trading strategy optimization for a prosumer in continuous double auction-based peer-to-peer market: A predict | 10.1016/j.apenergy.2019.03.094
+   2021 159 Transmission Planning With Battery-Based Energy Storage Transportation For Power Systems With High Penetration | 10.1109/tpwrs.2021.3069649
+   2018 130 Bi-level planning for integrated energy systems incorporating demand response and energy storage under uncerta | 10.17775/cseejpes.2017.01260
+   2020 119 An Edge-Cloud Integrated Solution for Buildings Demand Response Using Reinforcement Learning | 10.1109/tsg.2020.3014055
+   2022 89 Proposal and surrogate-based cost-optimal design of an innovative green ammonia and electricity co-production  | 10.1016/j.apenergy.2022.118965
+   2014 77 Implementation and Control of a Residential Electrothermal Microgrid Based on Renewable Energies, a Hybrid Sto | 10.3390/en7010210
+## bo_dr 33
+   2019 152 Blockchain and Computational Intelligence Inspired Incentive-Compatible Demand Response in Internet of Electri | 10.1109/tetci.2018.2880693
+   2018 147 Residential probabilistic load forecasting: A method using Gaussian process designed for electric load data | 10.1016/j.apenergy.2018.02.165
+   2018 122 Learning and Control Using Gaussian Processes | 10.1109/iccps.2018.00022
+   2021 46 Online Learning and Distributed Control for Residential Demand Response | 10.1109/tsg.2021.3090039
+   2025 23 Optimal sizing of battery energy storage systems for peak shaving and demand response using a degradation-awar | 10.1016/j.enconman.2025.120947
+   2018 21 The impact of ventilation parameters on thermal comfort and energy-efficient control of the ground-source heat | 10.1016/j.enbuild.2018.09.024
+   2025 18 Payment and Incentive Allocation in Demand Response Based on Cost Causation Principle | 10.1109/tia.2025.3575746
+   2022 17 Artificial Intelligence Based Regression Models for Prediction of Smart Grid Stability | 10.1109/gec55014.2022.9986814
+## scen_disc 161
+   2009 664 Thinking inside the box: A participatory, computer-assisted approach to scenario discovery | 10.1016/j.techfore.2009.08.002
+   2019 190 Sensitivity of the KM3NeT/ARCA neutrino telescope to point-like neutrino sources | 10.1016/j.astropartphys.2019.04.002
+   2013 175 Robust Decision Making and Info-Gap Decision Theory for water resource system planning | 10.1016/j.jhydrol.2013.03.006
+   2010 125 Technology interactions among low-carbon energy technologies: What can we learn from a large number of scenari | 10.1016/j.eneco.2010.10.007
+   2012 87 Discovering plausible energy and economic futures under global change using multidimensional scenario discover | 10.1016/j.envsoft.2012.09.001
+   2013 64 Improving scenario discovery using orthogonal rotations | 10.1016/j.envsoft.2013.05.013
+   1996 63 Invasion Percolation and Global Optimization | 10.1103/physrevlett.76.3750
+   2023 56 Towards the carbon neutrality of sludge treatment and disposal in China: A nationwide analysis based on life c | 10.1016/j.envint.2023.107927
+## scen_disc_dr 15
+   2023 44 Cost-effective options and regional interdependencies of reaching a low-carbon European electricity system in  | 10.1016/j.energy.2023.128774
+   2018 24 Describing adaptation tipping points in coastal flood risk management | 10.1016/j.compenvurbsys.2018.01.002
+   2007 22 Flexible patient rule induction method for optimizing process variables in discrete type | 10.1016/j.eswa.2007.05.047
+   2022 20 Multi-target scenario discovery to plan for sustainable food and land systems in Australia | 10.1007/s11625-022-01202-2
+   2021 20 Planning to adapt: identifying key decision drivers in disaster response planning | 10.1080/10286608.2021.1887155
+   2017 7 Nonparametric Subgroup Identification by PRIM and CART: A Simulation and Application Study | 10.1155/2017/5271091
+   2025 6 Can efficiency offset emissions stemming from urban growth? Prospects for Saudi buildings | 10.1016/j.jenvman.2025.127174
+   2025 3 MR-RF: A robust data mining method for multiresponse optimization using a random forest | 10.1080/08982112.2025.2476502
+## shap_dr 93
+   2020 288 Gaining Insight Into Solar Photovoltaic Power Generation Forecasting Utilizing Explainable Artificial Intellig | 10.1109/access.2020.3031477
+   2022 78 A hybrid machine learning method with explicit time encoding for improved Malaysian photovoltaic power predict | 10.1016/j.jclepro.2022.134979
+   2023 60 A Comprehensive Analysis of Smart Grid Stability Prediction along with Explainable Artificial Intelligence | 10.3390/sym15020289
+   2024 47 Enhancing interpretability in power management: A time-encoded household energy forecasting using hybrid deep  | 10.1016/j.enconman.2024.118795
+   2024 26 Toward intelligent demand-side energy management via substation-level flexible load disaggregation | 10.1016/j.apenergy.2024.123361
+   2026 20 Geographical-XGBoost and SHAP reveal ecosystem service supply-demand responses to landscape patterns in karst  | 10.1016/j.jenvman.2026.129550
+   2026 17 Linking short-term electricity demand forecasting and explainable AI: A review for building energy application | 10.1016/j.apenergy.2026.127658
+   2025 12 Socio-Demographic insights on urban building energy consumption | 10.1016/j.enbuild.2025.116793
+## shap_micro 22
+   2026 19 Edge-cloud collaboration-driven predictive planning of electric vehicle charging load for microgrids | 10.1016/j.apenergy.2026.127362
+   2026 15 Explainable deep reinforcement learning for resilient and battery-aware microgrid control | 10.1016/j.enconman.2026.121215
+   2025 15 Energy Demand Forecasting for Hybrid Microgrid Systems Using Machine Learning Models | 10.46604/peti.2024.14098
+   2025 4 Explainable and counterfactual lasso regression for resilient micro gas turbine power prediction in smart grid | 10.1016/j.suscom.2025.101284
+   2026 1 Traceback (most recent call last):
+  File "D:\btp-dr-research\research_notes\search4\inputs.py", line 68, in <module>
+    for w in v['w'][:8]: print('  ', w['y'], w['c'], (w['t'] or '')[:110], '|', (w['doi'] or '')[16:])
+                         ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python314\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2010' in position 17: character maps to <undefined>

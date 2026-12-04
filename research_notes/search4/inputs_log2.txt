@@ -1,0 +1,28 @@
+gsa_dr HTTP Error 503: Service Unavailable
+gsa_dr HTTP Error 503: Service Unavailable
+gsa_dr HTTP Error 503: Service Unavailable
+gsa_dr HTTP Error 503: Service Unavailable
+gsa_micro HTTP Error 503: Service Unavailable
+gsa_micro HTTP Error 503: Service Unavailable
+gsa_micro HTTP Error 503: Service Unavailable
+gsa_micro HTTP Error 503: Service Unavailable
+surrogate_dr HTTP Error 503: Service Unavailable
+surrogate_dr HTTP Error 503: Service Unavailable
+surrogate_dr HTTP Error 503: Service Unavailable
+surrogate_dr HTTP Error 503: Service Unavailable
+bo_dr HTTP Error 503: Service Unavailable
+bo_dr HTTP Error 503: Service Unavailable
+bo_dr HTTP Error 503: Service Unavailable
+bo_dr HTTP Error 503: Service Unavailable
+scen_disc HTTP Error 503: Service Unavailable
+scen_disc HTTP Error 503: Service Unavailable
+scen_disc HTTP Error 503: Service Unavailable
+scen_disc HTTP Error 503: Service Unavailable
+scen_disc_dr HTTP Error 503: Service Unavailable
+scen_disc_dr HTTP Error 503: Service Unavailable
+scen_disc_dr HTTP Error 503: Service Unavailable
+scen_disc_dr HTTP Error 503: Service Unavailable
+shap_dr HTTP Error 503: Service Unavailable
+shap_dr HTTP Error 503: Service Unavailable
+shap_dr HTTP Error 429: Too Many Requests
+OpenAlex budget used up: try again after midnight UTC, or add a free key
